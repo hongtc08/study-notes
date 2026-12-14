@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Cơ Bản + Góc Nhìn React — Học Tương Tác Trực Quan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            js: {
+              yellow: '#F7DF1E',
+              amber: '#F59E0B',
+              dark: '#0B1120',
+              card: '#111827',
+              border: '#1F2937',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    code, pre { font-family: 'JetBrains Mono', monospace; }
+    .code-box {
+      background: #1E1E1E;
+      color: #D4D4D4;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 1px solid #2D2D2D;
+    }
+    .code-header {
+      background: #252526;
+      border-bottom: 1px solid #2D2D2D;
+      padding: 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #9CA3AF;
+    }
+    .code-body {
+      padding: 1rem 1.25rem;
+      overflow-x: auto;
+      font-size: 0.875rem;
+      line-height: 1.65;
+      margin: 0;
+    }
+    .kw { color: #569CD6; }
+    .kw2 { color: #C586C0; }
+    .str { color: #CE9178; }
+    .num { color: #B5CEA8; }
+    .fn { color: #DCDCAA; }
+    .cm { color: #6A9955; font-style: italic; }
+    .var { color: #9CDCFE; }
+    .tag { color: #4EC9B0; }
+    .err { color: #F48771; }
+    .ok { color: #4EC9B0; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+
+    .chapter-section { display: none; animation: fadeIn 0.22s ease-out; }
+    .chapter-section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-js-dark dark:text-slate-100 transition-colors duration-200 min-h-screen">
+
+  <!-- Mobile Overlay -->
+  <div id="mobileOverlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" onclick="toggleSidebar(false)"></div>
+
+  <!-- Top Mobile Header -->
+  <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="flex items-center gap-3">
+      <button onclick="toggleSidebar(true)" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700" aria-label="Mở menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold text-xs">JS</span>
+        <span class="font-bold text-sm">JS Cơ Bản + React Bridge</span>
+      </div>
+    </div>
+    <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm" title="Đổi giao diện Sáng/Tối">
+      <span class="theme-icon">☀️</span>
+    </button>
+  </header>
+
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 font-black flex items-center justify-center text-base shadow-sm">JS</div>
+            <div>
+              <h1 class="font-extrabold text-base leading-tight">JS Cơ Bản <span class="text-cyan-500">+ ⚛️</span></h1>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Chặng 1 · 11 Chương &amp; Lab</p>
+            </div>
+          </div>
+          <button onclick="toggleTheme()" class="hidden lg:flex p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Chuyển Dark / Light Mode">
+            <span class="theme-icon text-sm">☀️</span>
+          </button>
+        </div>
+        <!-- Progress Bar -->
+        <div class="mt-3">
+          <div class="flex justify-between text-xs font-medium mb-1.5">
+            <span class="text-slate-500 dark:text-slate-400">Tiến độ học tập</span>
+            <span id="progressText" class="text-amber-600 dark:text-amber-400 font-bold">0/11 (0%)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-amber-400 to-cyan-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <nav id="sidebarNav" class="flex-1 overflow-y-auto p-3 space-y-4 text-sm"></nav>
+
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
+        <span>Trạng thái lưu tự động</span>
+        <button onclick="resetProgress()" class="text-rose-500 hover:underline font-medium">Reset tiến độ</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0">
+      <div class="max-w-4xl mx-auto px-4 sm:px-8 py-8 pb-24">
+
+        <!-- ==================== CHƯƠNG 01 ==================== -->
+        <section id="ch-1" class="chapter-section">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400">PHẦN I · NỀN TẢNG</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Chương 01 / 11</span>
+          </div>
+          <h2 class="text-3xl font-extrabold tracking-tight mb-3">Biến và ba cách khai báo</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+            Biến là một "ô nhớ có tên" dùng để lưu trữ giá trị (điểm số, tên người dùng, trạng thái đăng nhập...) để chương trình gọi lại khi cần. Trong JavaScript có 3 từ khóa khai báo: <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-semibold">const</code>, <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-semibold">let</code> và <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-semibold">var</code>.
+          </p>
+
+          <div class="overflow-x-auto mb-6 rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800/80 text-xs uppercase text-slate-600 dark:text-slate-300">
+                <tr>
+                  <th class="px-4 py-3">Từ khóa</th>
+                  <th class="px-4 py-3">Gán lại (Reassign)?</th>
+                  <th class="px-4 py-3">Khai báo lại?</th>
+                  <th class="px-4 py-3">Phạm vi (Scope)</th>
+                  <th class="px-4 py-3">Khuyến nghị</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900/60">
+                <tr>
+                  <td class="px-4 py-3 font-mono font-bold text-emerald-600 dark:text-emerald-400">const</td>
+                  <td class="px-4 py-3">❌ Không (báo TypeError)</td>
+                  <td class="px-4 py-3">❌ Không</td>
+                  <td class="px-4 py-3">Block Scope <code>{}</code></td>
+                  <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold text-xs">Mặc định luôn dùng</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-bold text-sky-600 dark:text-sky-400">let</td>
+                  <td class="px-4 py-3">✅ Có</td>
+                  <td class="px-4 py-3">❌ Không</td>
+                  <td class="px-4 py-3">Block Scope <code>{}</code></td>
+                  <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-sky-400 font-semibold text-xs">Khi cần đổi giá trị</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-bold text-rose-600 dark:text-rose-400">var</td>
+                  <td class="px-4 py-3">✅ Có</td>
+                  <td class="px-4 py-3">⚠️ Có (dễ gây bug)</td>
+                  <td class="px-4 py-3">Function Scope</td>
+                  <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-600 dark:text-rose-400 font-semibold text-xs">Tránh dùng ở code mới</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4 mb-6">
+            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1.5">⚠️ Bẫy thường gặp — const không đóng băng Object</div>
+              <p class="text-sm text-slate-700 dark:text-slate-300">
+                <code>const</code> chỉ <strong>khóa biển tên (tham chiếu)</strong>, không khóa đồ đạc bên trong Object/Array. Bạn không thể gán <code>user = {}</code>, nhưng hoàn toàn sửa được <code>user.name = "Bình"</code> hay <code>arr.push(4)</code>.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-sky-500/10 border border-sky-500/30">
+              <div class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1.5">📌 Quy tắc đặt tên chuẩn</div>
+              <p class="text-sm text-slate-700 dark:text-slate-300">
+                Dùng <strong>camelCase</strong> (vd: <code>userName</code>, <code>totalPrice</code>). Không bắt đầu bằng số, không chứa dấu cách/gạch ngang, không trùng từ khóa (<code>let</code>, <code>class</code>...), có phân biệt hoa/thường.
+              </p>
+            </div>
+          </div>
+
+          <div class="code-box mb-8">
+            <div class="code-header">
+              <span>script.js — Ví dụ const &amp; let</span>
+              <button onclick="copyCode(this)" class="hover:text-white transition">📋 Copy</button>
+            </div>
+            <pre class="code-body"><span class="kw">const</span> <span class="var">PI</span> = <span class="num">3.14</span>;            <span class="cm">// Hằng số: không gán lại được</span>
+<span class="kw">let</span> <span class="var">score</span> = <span class="num">0</span>;              <span class="cm">// Biến đổi được</span>
+<span class="var">score</span> = <span class="var">score</span> + <span class="num">10</span>;         <span class="cm">// ✅ 10</span>
+
+<span class="kw">const</span> <span class="var">user</span> = { <span class="var">name</span>: <span class="str">"An"</span> };
+<span class="var">user</span>.<span class="var">name</span> = <span class="str">"Bình"</span>;         <span class="cm">// ✅ Hợp lệ! Sửa nội dung bên trong</span>
+<span class="cm">// user = { name: "Chi" };  // ❌ TypeError: Assignment to constant variable</span></pre>
+          </div>
+
+          <!-- Interactive Lab 01 -->
+          <div class="rounded-2xl border-2 border-amber-500/40 bg-white dark:bg-slate-900 p-5 sm:p-6 mb-8 shadow-sm">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="text-xl">🧪</span>
+              <h3 class="font-extrabold text-lg">Phòng Lab 01: Thử nghiệm <code class="text-amber-500">const</code> &amp; Kiểm tra tên biến</h3>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <p class="text-xs font-bold uppercase text-slate-500 mb-2">1. Bấm chạy thử với <code>const user = { name: "An" }</code></p>
+                <div class="space-y-2">
+                  <button onclick="lab1Action('mutate')" class="w-full text-left px-3 py-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 border border-transparent hover:border-emerald-500/40 font-mono text-xs transition">
+                    ▶ user.name = "Bình"; <span class="text-slate-400">// Sửa thuộc tính</span>
+                  </button>
+                  <button onclick="lab1Action('reassign')" class="w-full text-left px-3 py-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-500/15 border border-transparent hover:border-rose-500/40 font-mono text-xs transition">
+                    ▶ user = { name: "Chi" }; <span class="text-slate-400">// Gán object mới</span>
+                  </button>
+                  <button onclick="lab1Action('primitive')" class="w-full text-left px-3 py-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-500/15 border border-transparent hover:border-rose-500/40 font-mono text-xs transition">
+                    ▶ PI = 3.14159; <span class="text-slate-400">// Gán lại số const</span>
+                  </button>
+                </div>
+                <div id="lab1Output" class="mt-3 p-3 rounded-lg bg-slate-950 text-slate-200 font-mono text-xs min-h-[60px]">
+                  <span class="text-slate-500">// Kết quả mô phỏng sẽ hiện ở đây...</span>
+                </div>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase text-slate-500 mb-2">2. Kiểm tra tên biến hợp lệ &amp; camelCase</p>
+                <input id="varNameInput" type="text" oninput="checkVarName()" placeholder="Thử gõ: 1name, user-age, firstName..." class="w-full px-3 py-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                <div id="varNameResult" class="mt-3 p-3 rounded-lg bg-slate-100 dark:bg-slate-800/70 text-xs leading-relaxed">
+                  Nhập một tên biến bất kỳ để kiểm tra quy tắc JavaScript.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900 dark:bg-slate-800/70 text-slate-100 p-5 border border-slate-700">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">✨ Tóm tắt nhanh — Chương 01</div>
+            <ul class="space-y-1.5 text-sm text-slate-300 list-disc pl-5">
+              <li>Biến là ô nhớ có tên dùng để lưu giá trị và gọi ra khi cần.</li>
+              <li>Đặt tên biến theo chuẩn <strong>camelCase</strong>, có nghĩa, không bắt đầu bằng số.</li>
+              <li>Mặc định dùng <strong>const</strong>, cần gán lại mới dùng <strong>let</strong>, tránh dùng <strong>var</strong>.</li>
+              <li><code>const</code> khóa tham chiếu (biển tên), không khóa nội dung bên trong Object/Array.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ==================== CHƯƠNG 02 ==================== -->
+        <section id="ch-2" class="chapter-section">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400">PHẦN I · NỀN TẢNG</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Chương 02 / 11</span>
+          </div>
+          <h2 class="text-3xl font-extrabold tracking-tight mb-3">Scope — Phạm vi của biến</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+            Hãy tưởng tượng chương trình như một <strong>tòa nhà văn phòng</strong>: sảnh chung tầng 1 (Global) ai cũng vào được, còn các phòng họp riêng (Function / Block) có khóa — người bên trong nhìn ra ngoài sảnh được, nhưng người ngoài sảnh không thể thò tay vào lấy đồ trong phòng.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4 mb-6">
+            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-amber-500 mb-1">1. Global Scope</div>
+              <p class="text-sm text-slate-600 dark:text-slate-300">Khai báo ngoài mọi hàm/khối. Truy cập được ở mọi nơi nhưng dễ gây xung đột tên — hãy hạn chế tối đa.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-sky-500 mb-1">2. Function Scope</div>
+              <p class="text-sm text-slate-600 dark:text-slate-300">Biến khai báo bên trong hàm chỉ sống trong hàm đó. Ra ngoài gọi sẽ dính <code>ReferenceError</code>.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-emerald-500 mb-1">3. Block Scope <code>{ }</code></div>
+              <p class="text-sm text-slate-600 dark:text-slate-300"><code>let</code> và <code>const</code> bị khóa chặt trong cặp <code>{ }</code> của <code>if</code>, <code>for</code>... Còn <code>var</code> phớt lờ block và "rò rỉ" ra ngoài!</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-purple-500 mb-1">4. Lexical Scope &amp; Scope Chain</div>
+              <p class="text-sm text-slate-600 dark:text-slate-300">Quyền truy cập cố định theo <strong>vị trí viết code</strong>. JS tìm biến từ phòng hiện tại → đi dần ra phòng cha → Global (Scope Chain).</p>
+            </div>
+          </div>
+
+          <div class="code-box mb-8">
+            <div class="code-header"><span>scope.js — Block scope: let vs var</span><button onclick="copyCode(this)" class="hover:text-white">📋 Copy</button></div>
+            <pre class="code-body"><span class="kw2">if</span> (<span class="kw">true</span>) {
+  <span class="kw">var</span> <span class="var">leaked</span> = <span class="str">"Tôi rò rỉ ra ngoài!"</span>;
+  <span class="kw">let</span> <span class="var">safe</span> = <span class="str">"Tôi an toàn trong block"</span>;
+}
+<span class="var">console</span>.<span class="fn">log</span>(<span class="var">leaked</span>); <span class="cm">// ✅ "Tôi rò rỉ ra ngoài!" (Nguy hiểm!)</span>
+<span class="var">console</span>.<span class="fn">log</span>(<span class="var">safe</span>);   <span class="cm">// ❌ ReferenceError: safe is not defined</span></pre>
+          </div>
+
+          <!-- Interactive Lab 02 -->
+          <div class="rounded-2xl border-2 border-amber-500/40 bg-white dark:bg-slate-900 p-5 sm:p-6 mb-8">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xl">🏢</span>
+              <h3 class="font-extrabold text-lg">Phòng Lab 02: Trực quan hóa Tòa nhà Scope &amp; Scope Chain</h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Bấm vào từng khu vực để kiểm tra xem từ vị trí đó có "nhìn thấy" các biến nào:</p>
+            <div class="grid md:grid-cols-3 gap-3 mb-4">
+              <button onclick="lab2Select('global')" id="btn-scope-global" class="p-3 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-left transition">
+                <div class="font-bold text-sm">🌐 Sảnh Global</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 font-mono mt-1">const app = "JS"</div>
+              </button>
+              <button onclick="lab2Select('func')" id="btn-scope-func" class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-left transition">
+                <div class="font-bold text-sm">📦 Hàm main()</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 font-mono mt-1">let user = "An"</div>
+              </button>
+              <button onclick="lab2Select('block')" id="btn-scope-block" class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-left transition">
+                <div class="font-bold text-sm">🔒 Block if { }</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 font-mono mt-1">let secret = 99<br/>var leak = "OOPS"</div>
+              </button>
+            </div>
+            <div id="lab2View" class="p-4 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs leading-relaxed"></div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900 dark:bg-slate-800/70 text-slate-100 p-5 border border-slate-700">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">✨ Tóm tắt nhanh — Chương 02</div>
+            <ul class="space-y-1.5 text-sm text-slate-300 list-disc pl-5">
+              <li>Biến chỉ tồn tại trong phạm vi nơi nó được khai báo.</li>
+              <li><strong>Lexical Scope</strong>: bên trong nhìn ra ngoài được, bên ngoài không nhìn vào trong được.</li>
+              <li><code>let</code>/<code>const</code> tuân theo Block Scope; <code>var</code> bỏ qua Block Scope và dễ rò rỉ.</li>
+              <li>Hạn chế biến toàn cục (Global) để tránh đè dữ liệu giữa các phần code.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ==================== CHƯƠNG 03 ==================== -->
+        <section id="ch-3" class="chapter-section">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400">PHẦN I · NỀN TẢNG</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Chương 03 / 11</span>
+          </div>
+          <h2 class="text-3xl font-extrabold tracking-tight mb-3">Hoisting — Cơ chế nâng khai báo</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+            Trước khi chạy từng dòng code, JavaScript quét qua phạm vi và "nhấc" phần <strong>khai báo</strong> lên đầu (nhưng <strong>không</strong> nhấc phần gán giá trị). Hiểu Hoisting giúp bạn giải thích được vì sao gọi hàm trước khi viết vẫn chạy, còn <code>let</code>/<code>const</code> lại báo lỗi TDZ.
+          </p>
+
+          <div class="overflow-x-auto mb-6 rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800/80 text-xs uppercase text-slate-600 dark:text-slate-300">
+                <tr>
+                  <th class="px-4 py-3">Loại khai báo</th>
+                  <th class="px-4 py-3">Có được Hoist?</th>
+                  <th class="px-4 py-3">Truy cập trước dòng khai báo</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900/60">
+                <tr>
+                  <td class="px-4 py-3 font-mono font-bold text-amber-500">var x = 10</td>
+                  <td class="px-4 py-3">✅ Chỉ nâng khai báo</td>
+                  <td class="px-4 py-3">Trả về <code>undefined</code> (không báo lỗi)</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-bold text-sky-500">let / const</td>
+                  <td class="px-4 py-3">✅ Có, nhưng vào TDZ</td>
+                  <td class="px-4 py-3">❌ <code>ReferenceError</code> (Temporal Dead Zone)</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-bold text-emerald-500">function foo() {}</td>
+                  <td class="px-4 py-3">✅ Nâng toàn bộ thân hàm</td>
+                  <td class="px-4 py-3">✅ Gọi và chạy bình thường</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-bold text-rose-500">const fn = () =&gt; {}</td>
+                  <td class="px-4 py-3">Theo quy tắc biến (TDZ)</td>
+                  <td class="px-4 py-3">❌ <code>ReferenceError</code> (nếu dùng var → <code>TypeError</code>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 mb-6">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">✓ Nguyên tắc thực hành</div>
+            <p class="text-sm text-slate-700 dark:text-slate-300">Luôn khai báo biến và hàm <strong>trước khi dùng</strong>. Đừng dựa vào Hoisting để viết code ngược thứ tự — code rõ ràng luôn tốt hơn mẹo vặt.</p>
+          </div>
+
+          <!-- Interactive Lab 03 -->
+          <div class="rounded-2xl border-2 border-amber-500/40 bg-white dark:bg-slate-900 p-5 sm:p-6 mb-8">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xl">🚀</span>
+              <h3 class="font-extrabold text-lg">Phòng Lab 03: Mô phỏng Hoisting &amp; Vùng chết tạm thời (TDZ)</h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Chọn kịch bản để xem JS Engine "nhìn thấy" đoạn code thế nào trước khi chạy:</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <button onclick="lab3Run('var')" class="px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 font-mono text-xs font-bold hover:bg-amber-500/25">1. var name</button>
+              <button onclick="lab3Run('let')" class="px-3 py-1.5 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 font-mono text-xs font-bold hover:bg-sky-500/25">2. let score (TDZ)</button>
+              <button onclick="lab3Run('decl')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-bold hover:bg-emerald-500/25">3. Function Declaration</button>
+              <button onclick="lab3Run('arrow')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 font-mono text-xs font-bold hover:bg-rose-500/25">4. Arrow Function</button>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="p-3.5 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs">
+                <div class="text-slate-400 mb-2 font-sans font-bold uppercase text-[11px]">Code bạn viết</div>
+                <pre id="lab3Written" class="whitespace-pre-wrap leading-relaxed"></pre>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs border border-amber-500/30">
+                <div class="text-amber-400 mb-2 font-sans font-bold uppercase text-[11px]">JS Engine xử lý &amp; Kết quả</div>
+                <pre id="lab3Engine" class="whitespace-pre-wrap leading-relaxed"></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900 dark:bg-slate-800/70 text-slate-100 p-5 border border-slate-700">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">✨ Tóm tắt nhanh — Chương 03</div>
+            <ul class="space-y-1.5 text-sm text-slate-300 list-disc pl-5">
+              <li>Hoisting chỉ nâng phần khai báo, <strong>không</strong> nâng phần gán giá trị.</li>
+              <li><code>var</code> cho ra <code>undefined</code>; <code>let</code>/<code>const</code> rơi vào <strong>Temporal Dead Zone (TDZ)</strong> và báo lỗi ngay.</li>
+              <li>Function Declaration được hoist hoàn toàn; Arrow Function &amp; Function Expression thì không.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ==================== CHƯƠNG 04 ==================== -->
+        <section id="ch-4" class="chapter-section">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400">PHẦN I · NỀN TẢNG</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Chương 04 / 11</span>
+          </div>
+          <h2 class="text-3xl font-extrabold tracking-tight mb-3">Kiểu dữ liệu trong JavaScript</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+            JavaScript là ngôn ngữ <strong>dynamically typed</strong> (một biến có thể đổi kiểu bất kỳ lúc nào). Mọi dữ liệu chia thành 2 nhóm lớn: <strong>7 kiểu nguyên thủy (Primitive)</strong> lưu theo giá trị, và <strong>kiểu tham chiếu (Reference: Object, Array, Function)</strong> lưu theo địa chỉ vùng nhớ.
+          </p>
+
+          <div class="grid md:grid-cols-2 gap-4 mb-6">
+            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-emerald-500 mb-2">7 Kiểu Nguyên Thủy (Pass by Value)</div>
+              <ul class="text-sm space-y-1 text-slate-600 dark:text-slate-300 font-mono">
+                <li>1. <b>Number</b>: 25, 99.9, Infinity, NaN</li>
+                <li>2. <b>String</b>: "An", 'Hi', `Hello`</li>
+                <li>3. <b>Boolean</b>: true, false</li>
+                <li>4. <b>Undefined</b>: chưa gán giá trị</li>
+                <li>5. <b>Null</b>: rỗng có chủ đích</li>
+                <li class="text-slate-400">6. Symbol · 7. BigInt (ít gặp hơn)</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-amber-500 mb-2">Kiểu Tham Chiếu (Pass by Reference)</div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mb-2">Gồm <strong>Object</strong>, <strong>Array</strong>, <strong>Function</strong>. Biến chỉ giữ địa chỉ trỏ tới vùng nhớ chung.</p>
+              <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-xs text-rose-600 dark:text-rose-300">
+                <strong>⚠️ Bug lịch sử 1995:</strong> <code>typeof null === "object"</code> và <code>typeof [] === "object"</code>. Để kiểm tra mảng, luôn dùng <code>Array.isArray(arr)</code>!
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 04 -->
+          <div class="rounded-2xl border-2 border-amber-500/40 bg-white dark:bg-slate-900 p-5 sm:p-6 mb-8">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xl">🧠</span>
+              <h3 class="font-extrabold text-lg">Phòng Lab 04: Bộ nhớ Pass by Reference vs Spread Copy &amp; <code>typeof</code></h3>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <p class="text-xs font-bold uppercase text-slate-500 mb-2">1. So sánh gán trực tiếp vs <code>{ ...user1 }</code></p>
+                <div class="flex gap-2 mb-3">
+                  <button onclick="lab4Mode('ref')" id="lab4RefBtn" class="px-3 py-1.5 rounded-lg bg-rose-500 text-white text-xs font-bold">user2 = user1 (Chung địa chỉ)</button>
+                  <button onclick="lab4Mode('copy')" id="lab4CopyBtn" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">{ ...user1 } (Copy độc lập)</button>
+                </div>
+                <div class="flex items-center gap-2 mb-3">
+                  <button onclick="lab4Mutate()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs hover:bg-amber-300">✏️ Đổi user2.name = "Bình"</button>
+                  <button onclick="lab4Reset()" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs">↺ Reset</button>
+                </div>
+                <div id="lab4MemView" class="p-3.5 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs leading-relaxed"></div>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase text-slate-500 mb-2">2. Máy soi kiểu dữ liệu <code>typeof</code></p>
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                  <button onclick="lab4TypeOf('\"An\"')" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs hover:bg-amber-500/20">"An"</button>
+                  <button onclick="lab4TypeOf('42')" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs hover:bg-amber-500/20">42</button>
+                  <button onclick="lab4TypeOf('NaN')" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs hover:bg-amber-500/20">NaN</button>
+                  <button onclick="lab4TypeOf('null')" class="px-2.5 py-1 rounded bg-rose-500/15 text-rose-500 font-mono text-xs font-bold">null</button>
+                  <button onclick="lab4TypeOf('undefined')" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs hover:bg-amber-500/20">undefined</button>
+                  <button onclick="lab4TypeOf('[1,2]')" class="px-2.5 py-1 rounded bg-rose-500/15 text-rose-500 font-mono text-xs font-bold">[1, 2]</button>
+                  <button onclick="lab4TypeOf('() => {}')" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs hover:bg-amber-500/20">() =&gt; {}</button>
+                </div>
+                <div id="lab4TypeOut" class="p-3.5 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs min-h-[100px] leading-relaxed">
+                  <span class="text-slate-500">// Chọn một giá trị ở trên để soi typeof &amp; Array.isArray()</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900 dark:bg-slate-800/70 text-slate-100 p-5 border border-slate-700">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">✨ Tóm tắt nhanh — Chương 04</div>
+            <ul class="space-y-1.5 text-sm text-slate-300 list-disc pl-5">
+              <li>Primitive lưu theo giá trị → gán biến là tạo bản sao độc lập.</li>
+              <li>Reference (Object, Array, Function) lưu theo địa chỉ → gán thẳng là trỏ chung 1 vùng nhớ.</li>
+              <li>Dùng <code>{ ...obj }</code> để tạo bản sao độc lập (nhưng lưu ý đây là <strong>shallow copy</strong> — chỉ sao chép 1 tầng).</li>
+              <li><code>typeof null</code> trả về <code>"object"</code> là bug kinh điển; kiểm tra mảng luôn dùng <code>Array.isArray()</code>.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ==================== CHƯƠNG 05 ==================== -->
+        <section id="ch-5" class="chapter-section">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400">PHẦN I · NỀN TẢNG</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Chương 05 / 11</span>
+          </div>
+          <h2 class="text-3xl font-extrabold tracking-tight mb-3">Ép kiểu, Truthy &amp; Falsy</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+            JavaScript rất "dễ tính" nên thường tự động ép kiểu (Implicit Coercion). Quy tắc sống còn: dấu <code>+</code> thấy chuỗi là <strong>nối chuỗi</strong> (<code>"5" + 3 === "53"</code>), còn <code>- * /</code> luôn ép về <strong>số</strong> (<code>"10" - 3 === 7</code>).
+          </p>
+
+          <div class="grid md:grid-cols-2 gap-4 mb-6">
+            <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30">
+              <div class="font-bold text-rose-600 dark:text-rose-400 mb-2">❌ Đúng 8 giá trị FALSY duy nhất</div>
+              <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+                <span class="px-2 py-1 rounded bg-rose-500/20 font-bold">false</span>
+                <span class="px-2 py-1 rounded bg-rose-500/20 font-bold">0</span>
+                <span class="px-2 py-1 rounded bg-rose-500/20 font-bold">-0</span>
+                <span class="px-2 py-1 rounded bg-rose-500/20 font-bold">0n</span>
+                <span class="px-2 py-1 rounded bg-rose-500/20 font-bold">""</span>
+                <span class="px-2 py-1 rounded bg-rose-500/20 font-bold">null</span>
+                <span class="px-2 py-1 rounded bg-rose-500/20 font-bold">undefined</span>
+                <span class="px-2 py-1 rounded bg-rose-500/20 font-bold">NaN</span>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+              <div class="font-bold text-emerald-600 dark:text-emerald-400 mb-2">✅ Những "cú lừa" trông rỗng nhưng là TRUTHY</div>
+              <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+                <span class="px-2 py-1 rounded bg-emerald-500/20 font-bold">"0"</span>
+                <span class="px-2 py-1 rounded bg-emerald-500/20 font-bold">"false"</span>
+                <span class="px-2 py-1 rounded bg-emerald-500/20 font-bold">" "</span>
+                <span class="px-2 py-1 rounded bg-emerald-500/20 font-bold">[]</span>
+                <span class="px-2 py-1 rounded bg-emerald-500/20 font-bold">{}</span>
+                <span class="px-2 py-1 rounded bg-emerald-500/20 font-bold">-1</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 05 -->
+          <div class="rounded-2xl border-2 border-amber-500/40 bg-white dark:bg-slate-900 p-5 sm:p-6 mb-8">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xl">⚖️</span>
+              <h3 class="font-extrabold text-lg">Phòng Lab 05: Máy soi Truthy / Falsy &amp; Ép kiểu ngầm</h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">Bấm chọn một biểu thức để xem kết quả thật trong JavaScript:</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <button onclick="lab5Eval('\"5\" + 3')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500/20 font-mono text-xs">"5" + 3</button>
+              <button onclick="lab5Eval('\"10\" - 3')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500/20 font-mono text-xs">"10" - 3</button>
+              <button onclick="lab5Eval('Boolean([])')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500/20 font-mono text-xs">Boolean([])</button>
+              <button onclick="lab5Eval('Boolean(\"0\")')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500/20 font-mono text-xs">Boolean("0")</button>
+              <button onclick="lab5Eval('Boolean(0)')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500/20 font-mono text-xs">Boolean(0)</button>
+              <button onclick="lab5Eval('NaN === NaN')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-500 font-mono text-xs font-bold">NaN === NaN</button>
+              <button onclick="lab5Eval('Number.isNaN(NaN)')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-500 font-mono text-xs font-bold">Number.isNaN(NaN)</button>
+            </div>
+            <div id="lab5Out" class="p-4 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs leading-relaxed">
+              <span class="text-slate-500">// Chọn biểu thức phía trên để xem giải thích chi tiết...</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900 dark:bg-slate-800/70 text-slate-100 p-5 border border-slate-700">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">✨ Tóm tắt nhanh — Chương 05</div>
+            <ul class="space-y-1.5 text-sm text-slate-300 list-disc pl-5">
+              <li>Toán tử <code>+</code> gặp chuỗi sẽ nối chuỗi; các toán tử <code>- * /</code> ép về số.</li>
+              <li>Chỉ có <strong>8 giá trị falsy</strong>: <code>false, 0, -0, 0n, "", null, undefined, NaN</code>. Mọi thứ khác đều truthy.</li>
+              <li><code>NaN</code> không bằng chính nó (<code>NaN === NaN</code> là <code>false</code>) — luôn dùng <code>Number.isNaN()</code>.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ==================== CHƯƠNG 06 ==================== -->
+        <section id="ch-6" class="chapter-section">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400">PHẦN II · TOÁN TỬ &amp; BIỂU THỨC</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Chương 06 / 11</span>
+          </div>
+          <h2 class="text-3xl font-extrabold tracking-tight mb-3">Toán tử số học, gán &amp; tăng giảm</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+            Bên cạnh 6 toán tử số học cơ bản (<code>+ - * / % **</code>) và gán rút gọn (<code>+= -= *= /= %= **=</code>), điểm hay bị hỏi phỏng vấn nhất là cặp anh em sinh đôi <code>i++</code> (Post-increment) và <code>++i</code> (Pre-increment).
+          </p>
+
+          <div class="grid md:grid-cols-2 gap-4 mb-6">
+            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-amber-500 mb-1"><code>i++</code> (Post-increment)</div>
+              <p class="text-sm text-slate-600 dark:text-slate-300"><strong>Lấy giá trị cũ dùng trước</strong>, sau đó mới tăng <code>i</code> lên 1.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-emerald-500 mb-1"><code>++i</code> (Pre-increment)</div>
+              <p class="text-sm text-slate-600 dark:text-slate-300"><strong>Tăng <code>i</code> lên 1 trước</strong>, rồi mới lấy giá trị mới đó để dùng.</p>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 06 -->
+          <div class="rounded-2xl border-2 border-sky-500/40 bg-white dark:bg-slate-900 p-5 sm:p-6 mb-8">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xl">🔢</span>
+              <h3 class="font-extrabold text-lg">Phòng Lab 06: So kè trực tiếp <code>i++</code> vs <code>++i</code></h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <label class="text-sm font-medium">Giá trị ban đầu <code>i</code> =</label>
+              <input id="lab6Init" type="number" value="5" class="w-20 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-sm" />
+              <button onclick="lab6Run()" class="px-4 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs">▶ Chạy so sánh</button>
+            </div>
+            <div id="lab6Out" class="grid sm:grid-cols-2 gap-4"></div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900 dark:bg-slate-800/70 text-slate-100 p-5 border border-slate-700">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">✨ Tóm tắt nhanh — Chương 06</div>
+            <ul class="space-y-1.5 text-sm text-slate-300 list-disc pl-5">
+              <li><code>%</code> (modulo) trả về số dư — kinh điển để kiểm tra số chẵn/lẻ (<code>n % 2 === 0</code>).</li>
+              <li>Đứng một mình trên 1 dòng: <code>i++</code> và <code>++i</code> cho kết quả như nhau.</li>
+              <li>Trong biểu thức: <code>i++</code> trả giá trị cũ; <code>++i</code> trả giá trị mới. Code thực tế nên tách riêng cho dễ đọc.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ==================== CHƯƠNG 07 (+ REACT BRIDGE) ==================== -->
+        <section id="ch-7" class="chapter-section">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400">PHẦN II · TOÁN TỬ &amp; BIỂU THỨC</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">⚛️ Có góc nhìn React</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Chương 07 / 11</span>
+          </div>
+          <h2 class="text-3xl font-extrabold tracking-tight mb-3">So sánh, Logic &amp; Toán tử hiện đại</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+            Nơi sinh ra nhiều bug nhất cho người mới: <code>==</code> tự ép kiểu ngầm khó lường, còn <code>===</code> so sánh chặt cả <strong>giá trị lẫn kiểu</strong>. Ngoài ra, <code>&&</code> và <code>||</code> trả về <strong>giá trị thật</strong> (short-circuit), còn <code>??</code> và <code>?.</code> là cứu cánh chống crash khi gặp <code>null/undefined</code>.
+          </p>
+
+          <div class="code-box mb-6">
+            <div class="code-header"><span>modern-ops.js — || vs ?? và Optional Chaining ?.</span><button onclick="copyCode(this)" class="hover:text-white">📋 Copy</button></div>
+            <pre class="code-body"><span class="kw">let</span> <span class="var">quantity</span> = <span class="num">0</span>;
+<span class="var">quantity</span> || <span class="str">"Chưa có"</span>   <span class="cm">// ❌ "Chưa có" (Vì 0 là falsy nên || bỏ qua!)</span>
+<span class="var">quantity</span> ?? <span class="str">"Chưa có"</span>   <span class="cm">// ✅ 0 (?? chỉ fallback khi null hoặc undefined)</span>
+
+<span class="kw">const</span> <span class="var">user</span> = <span class="kw">null</span>;
+<span class="var">user</span>?.<span class="var">profile</span>?.<span class="var">name</span>     <span class="cm">// ✅ undefined (Không crash TypeError!)</span></pre>
+          </div>
+
+          <!-- REACT BRIDGE CALLOUT 07 -->
+          <div class="rounded-2xl bg-cyan-500/10 border border-cyan-500/35 p-5 mb-6">
+            <div class="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-extrabold text-sm uppercase tracking-wide mb-2">
+              <span>⚛️</span> Góc nhìn React: Bẫy số <code>0</code> với <code>&&</code> &amp; Chống crash API với <code>?.</code>
+            </div>
+            <p class="text-sm text-slate-700 dark:text-slate-300 mb-3 leading-relaxed">
+              Trong JSX, ta hay dùng <code>{isAdmin && &lt;DeleteBtn /&gt;}</code> để ẩn/hiện giao diện. Nhưng nếu vế trái là <strong>số <code>0</code></strong> (ví dụ <code>{items.length && &lt;List /&gt;}</code>), toán tử <code>&&</code> dừng lại và trả về chính số <code>0</code> — React sẽ <strong>in thẳng số 0 lên màn hình</strong> thay vì ẩn đi! Luôn ép sang boolean rõ ràng: <code>{items.length &gt; 0 && &lt;List /&gt;}</code>.
+            </p>
+            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Tương tự, khi gọi API trong React, lúc mới mở trang <code>user</code> đang là <code>null</code>/<code>undefined</code>. Dùng <code>user?.profile?.avatar ?? "/default.png"</code> giúp giao diện không bị màn hình trắng (crash).
+            </p>
+          </div>
+
+          <!-- Interactive Lab 07 -->
+          <div class="rounded-2xl border-2 border-sky-500/40 bg-white dark:bg-slate-900 p-5 sm:p-6 mb-8 space-y-6">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">⚡</span>
+              <h3 class="font-extrabold text-lg">Phòng Lab 07: <code>==</code> vs <code>===</code>, <code>||</code> vs <code>??</code> &amp; Bẫy React <code>&&</code></h3>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <p class="text-xs font-bold uppercase text-slate-500 mb-2">1. Chọn cặp giá trị so sánh</p>
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                  <button onclick="lab7Compare('5', '\"5\"')" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs hover:bg-sky-500/20">5 vs "5"</button>
+                  <button onclick="lab7Compare('0', 'false')" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs hover:bg-sky-500/20">0 vs false</button>
+                  <button onclick="lab7Compare('0', '\"\"')" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs hover:bg-sky-500/20">0 vs ""</button>
+                  <button onclick="lab7Compare('null', 'undefined')" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs hover:bg-sky-500/20">null vs undefined</button>
+                  <button onclick="lab7Compare('null', '0')" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs hover:bg-sky-500/20">null vs 0</button>
+                </div>
+                <div id="lab7CompOut" class="p-3.5 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs leading-relaxed min-h-[84px]"></div>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase text-slate-500 mb-2">2. Test fallback: <code>val || "Mặc định"</code> vs <code>val ?? "Mặc định"</code></p>
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                  <button onclick="lab7Nullish(0)" class="px-2.5 py-1 rounded bg-amber-500/15 text-amber-500 font-mono text-xs font-bold">0</button>
+                  <button onclick="lab7Nullish('')" class="px-2.5 py-1 rounded bg-amber-500/15 text-amber-500 font-mono text-xs font-bold">""</button>
+                  <button onclick="lab7Nullish(false)" class="px-2.5 py-1 rounded bg-amber-500/15 text-amber-500 font-mono text-xs font-bold">false</button>
+                  <button onclick="lab7Nullish(null)" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">null</button>
+                  <button onclick="lab7Nullish(undefined)" class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">undefined</button>
+                </div>
+                <div id="lab7NullOut" class="p-3.5 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs leading-relaxed min-h-[84px]"></div>
+              </div>
+            </div>
+
+            <!-- React && 0 Trap Simulator -->
+            <div class="pt-5 border-t border-slate-200 dark:border-slate-800">
+              <p class="text-xs font-bold uppercase text-cyan-500 mb-2">3. ⚛️ Mô phỏng màn hình React khi dùng <code>&&</code> với số lượng giỏ hàng (<code>cartCount</code>)</p>
+              <div class="flex flex-wrap items-center gap-3 mb-3">
+                <span class="text-xs font-medium">Chọn <code>cartCount</code>:</span>
+                <button onclick="lab7React(0)" class="px-3 py-1 rounded-lg bg-rose-500/15 text-rose-500 font-mono text-xs font-bold hover:bg-rose-500/25">cartCount = 0</button>
+                <button onclick="lab7React(3)" class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-500 font-mono text-xs font-bold hover:bg-emerald-500/25">cartCount = 3</button>
+              </div>
+              <div id="lab7ReactOut" class="grid sm:grid-cols-2 gap-3"></div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900 dark:bg-slate-800/70 text-slate-100 p-5 border border-slate-700">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">✨ Tóm tắt nhanh — Chương 07</div>
+            <ul class="space-y-1.5 text-sm text-slate-300 list-disc pl-5">
+              <li>Luôn dùng <code>===</code> và <code>!==</code> để so sánh chính xác cả giá trị lẫn kiểu dữ liệu.</li>
+              <li><code>&&</code> dừng ở giá trị falsy đầu tiên; <code>||</code> dừng ở giá trị truthy đầu tiên.</li>
+              <li>Trong React JSX, tránh viết <code>{count && &lt;Badge/&gt;}</code> — luôn dùng <code>{count &gt; 0 && &lt;Badge/&gt;}</code> để tránh in số <code>0</code>.</li>
+              <li><code>??</code> tôn trọng số <code>0</code> &amp; <code>""</code>; <code>?.</code> giúp truy cập dữ liệu API an toàn, không văng <code>TypeError</code>.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ==================== CHƯƠNG 08 ==================== -->
+        <section id="ch-8" class="chapter-section">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400">PHẦN II · TOÁN TỬ &amp; BIỂU THỨC</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Chương 08 / 11</span>
+          </div>
+          <h2 class="text-3xl font-extrabold tracking-tight mb-3">Template Literal — Làm việc với chuỗi</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+            Thay vì cộng chuỗi chằng chịt bằng dấu <code>+</code>, ES6 giới thiệu <strong>Template Literal</strong> dùng cặp dấu backtick <code>` `</code> (phím dưới ESC): cho phép nhúng thẳng biến &amp; biểu thức bằng <code>${...}</code> và xuống dòng tự nhiên.
+          </p>
+
+          <!-- Interactive Lab 08 -->
+          <div class="rounded-2xl border-2 border-sky-500/40 bg-white dark:bg-slate-900 p-5 sm:p-6 mb-8">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="text-xl">✍️</span>
+              <h3 class="font-extrabold text-lg">Phòng Lab 08: Studio Template Literal trực tiếp</h3>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-3 mb-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-500 mb-1">Tên khách (name)</label>
+                <input id="l8Name" type="text" value="Minh An" oninput="lab8Update()" class="w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-500 mb-1">Đơn giá (price)</label>
+                <input id="l8Price" type="number" value="150000" oninput="lab8Update()" class="w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-500 mb-1">Số lượng (qty)</label>
+                <input id="l8Qty" type="number" value="2" min="1" oninput="lab8Update()" class="w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-mono" />
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="p-3.5 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs">
+                <div class="text-slate-400 font-sans font-bold uppercase text-[11px] mb-2">Code Template Literal</div>
+                <pre class="whitespace-pre-wrap leading-relaxed"><span class="kw">const</span> <span class="var">msg</span> = <span class="str">`Xin chào <span class="ok">${name}</span>!
+Tổng tiền: <span class="ok">${(price * qty).toLocaleString()}đ</span>
+Hạng: <span class="ok">${price * qty >= 300000 ? "VIP 🌟" : "Thường"}</span>`</span>;</pre>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 font-mono text-xs">
+                <div class="text-emerald-600 dark:text-emerald-400 font-sans font-bold uppercase text-[11px] mb-2">Kết quả chuỗi xuất ra</div>
+                <pre id="lab8Out" class="whitespace-pre-wrap leading-relaxed text-slate-800 dark:text-slate-100"></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900 dark:bg-slate-800/70 text-slate-100 p-5 border border-slate-700">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">✨ Tóm tắt nhanh — Chương 08</div>
+            <ul class="space-y-1.5 text-sm text-slate-300 list-disc pl-5">
+              <li>Dùng dấu backtick <code>` `</code> thay cho nháy đơn/kép khi cần ghép chuỗi.</li>
+              <li>Nhúng biến, phép tính hoặc toán tử 3 ngôi trực tiếp bên trong <code>${...}</code>.</li>
+              <li>Hỗ trợ viết chuỗi nhiều dòng tự nhiên mà không cần ký tự <code>\n</code>.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ==================== CHƯƠNG 09 (+ REACT BRIDGE) ==================== -->
+        <section id="ch-9" class="chapter-section">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">PHẦN III · ĐIỀU KHIỂN LUỒNG &amp; HÀM</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">⚛️ Có góc nhìn React</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Chương 09 / 11</span>
+          </div>
+          <h2 class="text-3xl font-extrabold tracking-tight mb-3">Câu lệnh điều kiện</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+            Điều kiện giúp chương trình ra quyết định. JavaScript kiểm tra <code>if / else if / else</code> từ trên xuống, gặp nhánh <code>true</code> đầu tiên là chạy rồi thoát. Với điều kiện ngắn, dùng <strong>Ternary (<code>? :</code>)</strong>; khi có nhiều nhánh cố định, cân nhắc <strong>Object Lookup Table</strong> thay cho <code>switch-case</code> để tránh bẫy <em>fall-through</em> (quên <code>break</code>).
+          </p>
+
+          <div class="code-box mb-6">
+            <div class="code-header"><span>lookup-table.js — Thay switch bằng Object Lookup Table cực sạch</span><button onclick="copyCode(this)" class="hover:text-white">📋 Copy</button></div>
+            <pre class="code-body"><span class="kw">const</span> <span class="var">ROLE_LABELS</span> = {
+  <span class="var">admin</span>: <span class="str">"Quản trị viên"</span>,
+  <span class="var">editor</span>: <span class="str">"Biên tập viên"</span>,
+  <span class="var">user</span>: <span class="str">"Thành viên"</span>,
+};
+<span class="kw">const</span> <span class="var">label</span> = <span class="var">ROLE_LABELS</span>[<span class="var">role</span>] ?? <span class="str">"Khách"</span>; <span class="cm">// Gọn, không lo quên break!</span></pre>
+          </div>
+
+          <!-- REACT BRIDGE CALLOUT 09 -->
+          <div class="rounded-2xl bg-cyan-500/10 border border-cyan-500/35 p-5 mb-6">
+            <div class="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-extrabold text-sm uppercase tracking-wide mb-2">
+              <span>⚛️</span> Góc nhìn React: Vì sao JSX dùng Ternary <code>? :</code> thay cho <code>if/else</code>?
+            </div>
+            <p class="text-sm text-slate-700 dark:text-slate-300 mb-3 leading-relaxed">
+              Trong cặp ngoặc <code>{ }</code> của JSX, React chỉ chấp nhận <strong>biểu thức trả về giá trị (expression)</strong> — không chấp nhận câu lệnh <code>if/else</code>. Do đó <strong>toán tử ba ngôi</strong> là cách chuẩn để chọn 1 trong 2 giao diện hoặc bật/tắt class CSS động:
+            </p>
+            <div class="code-box">
+              <div class="code-header"><span>Header.jsx — Conditional Rendering &amp; Dynamic Class</span></div>
+              <pre class="code-body"><span class="cm">// 1. Chọn 1 trong 2 Component để render</span>
+{<span class="var">isLoggedIn</span> ? <span class="tag">&lt;Dashboard /&gt;</span> : <span class="tag">&lt;LoginForm /&gt;</span>}
+
+<span class="cm">// 2. Bật/tắt class CSS động bằng Template Literal + Ternary</span>
+<span class="tag">&lt;button</span> <span class="var">className</span>={<span class="str">`btn ${<span class="var">isActive</span> ? <span class="str">"btn-primary"</span> : <span class="str">"btn-gray"</span>}`</span>}<span class="tag">&gt;</span>Lưu<span class="tag">&lt;/button&gt;</span></pre>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 09 -->
+          <div class="rounded-2xl border-2 border-emerald-500/40 bg-white dark:bg-slate-900 p-5 sm:p-6 mb-8">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xl">🚦</span>
+              <h3 class="font-extrabold text-lg">Phòng Lab 09: Luồng <code>if/else</code> &amp; Bẫy <code>switch</code> quên <code>break</code></h3>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <p class="text-xs font-bold uppercase text-slate-500 mb-2">1. Kéo điểm số: <span id="l9ScoreVal" class="text-emerald-500 font-mono text-sm">8.5</span></p>
+                <input id="l9Score" type="range" min="0" max="10" step="0.5" value="8.5" oninput="lab9Score()" class="w-full accent-emerald-500 mb-3" />
+                <div id="l9IfTrace" class="space-y-1.5 font-mono text-xs"></div>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase text-slate-500 mb-2">2. Mô phỏng bẫy fall-through trong <code>switch</code></p>
+                <div class="flex items-center gap-3 mb-3">
+                  <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                    <input id="l9Break" type="checkbox" checked onchange="lab9Switch()" class="accent-emerald-500 w-4 h-4" />
+                    Có câu lệnh <code>break;</code>
+                  </label>
+                  <select id="l9Day" onchange="lab9Switch()" class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
+                    <option value="1">case 1 (Thứ 2)</option>
+                    <option value="2">case 2 (Thứ 3)</option>
+                    <option value="3">case 3 (Thứ 4)</option>
+                  </select>
+                </div>
+                <div id="l9SwitchOut" class="p-3.5 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs leading-relaxed"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900 dark:bg-slate-800/70 text-slate-100 p-5 border border-slate-700">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">✨ Tóm tắt nhanh — Chương 09</div>
+            <ul class="space-y-1.5 text-sm text-slate-300 list-disc pl-5">
+              <li><code>if / else if</code> chạy từ trên xuống, gặp <code>true</code> đầu tiên là thoát — thứ tự điều kiện rất quan trọng.</li>
+              <li>Ternary <code>điều_kiện ? A : B</code> trả về giá trị nên dùng trực tiếp trong JSX &amp; Template Literal.</li>
+              <li><code>switch-case</code> dễ dính fall-through nếu quên <code>break</code>; ưu tiên <strong>Object Lookup Table</strong> khi ánh xạ giá trị.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ==================== CHƯƠNG 10 ==================== -->
+        <section id="ch-10" class="chapter-section">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">PHẦN III · ĐIỀU KHIỂN LUỒNG &amp; HÀM</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Chương 10 / 11</span>
+          </div>
+          <h2 class="text-3xl font-extrabold tracking-tight mb-3">Vòng lặp (Loops)</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+            Vòng lặp xử lý các tác vụ lặp lại mà không cần copy-paste. Chọn đúng loại vòng lặp giúp code ngắn gọn và tránh bug:
+          </p>
+
+          <div class="overflow-x-auto mb-6 rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800/80 text-xs uppercase text-slate-600 dark:text-slate-300">
+                <tr><th class="px-4 py-2.5">Vòng lặp</th><th class="px-4 py-2.5">Khi nào dùng?</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900/60">
+                <tr><td class="px-4 py-2.5 font-mono font-bold text-amber-500">for</td><td class="px-4 py-2.5">Biết trước số lần lặp, hoặc cần chỉ số <code>i</code></td></tr>
+                <tr><td class="px-4 py-2.5 font-mono font-bold text-sky-500">while</td><td class="px-4 py-2.5">Không biết số lần, chỉ biết điều kiện dừng</td></tr>
+                <tr><td class="px-4 py-2.5 font-mono font-bold text-purple-500">do...while</td><td class="px-4 py-2.5">Chắc chắn chạy thân vòng lặp <strong>ít nhất 1 lần</strong> rồi mới kiểm tra điều kiện</td></tr>
+                <tr><td class="px-4 py-2.5 font-mono font-bold text-emerald-500">for...of</td><td class="px-4 py-2.5">Duyệt từng <strong>giá trị</strong> của mảng / chuỗi (iterable)</td></tr>
+                <tr><td class="px-4 py-2.5 font-mono font-bold text-rose-500">for...in</td><td class="px-4 py-2.5">Duyệt <strong>key</strong> của Object (thực tế ưu tiên <code>Object.keys/values/entries</code>)</td></tr>
+                <tr><td class="px-4 py-2.5 font-mono font-bold text-teal-500">forEach</td><td class="px-4 py-2.5">Duyệt mảng theo phong cách hàm (không trả về mảng mới; muốn render list ở React dùng <code>.map()</code> ở Chặng 2)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Interactive Lab 10 -->
+          <div class="rounded-2xl border-2 border-emerald-500/40 bg-white dark:bg-slate-900 p-5 sm:p-6 mb-8">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xl">🔁</span>
+              <h3 class="font-extrabold text-lg">Phòng Lab 10: Quan sát <code>break</code> vs <code>continue</code></h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">Duyệt <code>i</code> từ 1 đến 8. Chọn chế độ điều khiển để thấy sự khác biệt tức thì:</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <button onclick="lab10Run('normal')" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-emerald-500/20 text-xs font-bold">Chạy bình thường (1 → 8)</button>
+              <button onclick="lab10Run('continue')" class="px-3 py-1.5 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 hover:bg-sky-500/25 text-xs font-bold">if (i % 2 === 0) continue; (Bỏ số chẵn)</button>
+              <button onclick="lab10Run('break')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-500/25 text-xs font-bold">if (i === 5) break; (Dừng hẳn tại 5)</button>
+            </div>
+            <div id="lab10Viz" class="grid grid-cols-4 sm:grid-cols-8 gap-2 mb-3"></div>
+            <div id="lab10Log" class="p-3 rounded-xl bg-slate-950 text-emerald-400 font-mono text-xs"></div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900 dark:bg-slate-800/70 text-slate-100 p-5 border border-slate-700">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">✨ Tóm tắt nhanh — Chương 10</div>
+            <ul class="space-y-1.5 text-sm text-slate-300 list-disc pl-5">
+              <li><code>for</code> khi biết số lần lặp; <code>while</code> khi chỉ biết điều kiện dừng; <code>do...while</code> luôn chạy ít nhất 1 lần.</li>
+              <li>Nhớ nhanh: <code>for...of</code> cho mảng, <code>for...in</code> cho key của object.</li>
+              <li><code>forEach</code> không trả về giá trị (chỉ chạy side-effect); muốn biến đổi mảng mới thì dùng <code>.map()</code>.</li>
+              <li><code>break</code> thoát hẳn vòng lặp; <code>continue</code> chỉ bỏ qua lượt hiện tại để sang lượt kế tiếp.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ==================== CHƯƠNG 11 (+ REACT BRIDGE) ==================== -->
+        <section id="ch-11" class="chapter-section">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">PHẦN III · ĐIỀU KHIỂN LUỒNG &amp; HÀM</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">⚛️ Có góc nhìn React</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Chương 11 / 11</span>
+          </div>
+          <h2 class="text-3xl font-extrabold tracking-tight mb-3">Hàm (Functions) &amp; Arrow Function cho React</h2>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+            Hàm là viên gạch cốt lõi nhất của JavaScript, hiện thực nguyên lý <strong>DRY (Don't Repeat Yourself)</strong> — viết logic một lần, tái sử dụng ở mọi nơi. Trong React, mỗi component và mỗi event handler đều là một <strong>Arrow Function</strong>.
+          </p>
+
+          <div class="code-box mb-6">
+            <div class="code-header"><span>functions.js — 3 cách định nghĩa hàm &amp; Default/Rest Parameters</span><button onclick="copyCode(this)" class="hover:text-white">📋 Copy</button></div>
+            <pre class="code-body"><span class="cm">// 1. Function Declaration (Được hoist, có this riêng)</span>
+<span class="kw">function</span> <span class="fn">cong</span>(<span class="var">a</span>, <span class="var">b</span> = <span class="num">0</span>) { <span class="kw2">return</span> <span class="var">a</span> + <span class="var">b</span>; }
+
+<span class="cm">// 2. Function Expression (Không hoist)</span>
+<span class="kw">const</span> <span class="fn">tru</span> = <span class="kw">function</span>(<span class="var">a</span>, <span class="var">b</span>) { <span class="kw2">return</span> <span class="var">a</span> - <span class="var">b</span>; };
+
+<span class="cm">// 3. Arrow Function (Gọn nhất, không hoist, KHÔNG có this riêng)</span>
+<span class="kw">const</span> <span class="fn">nhan</span> = (<span class="var">a</span>, <span class="var">b</span>) =&gt; <span class="var">a</span> * <span class="var">b</span>;
+
+<span class="cm">// Rest Parameter (...): gom mọi đối số truyền vào thành 1 mảng</span>
+<span class="kw">const</span> <span class="fn">tong</span> = (...<span class="var">numbers</span>) =&gt; <span class="var">numbers</span>.<span class="fn">reduce</span>((<span class="var">acc</span>, <span class="var">n</span>) =&gt; <span class="var">acc</span> + <span class="var">n</span>, <span class="num">0</span>);</pre>
+          </div>
+
+          <!-- REACT BRIDGE CALLOUT 11 -->
+          <div class="rounded-2xl bg-cyan-500/10 border border-cyan-500/35 p-5 mb-6">
+            <div class="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-extrabold text-sm uppercase tracking-wide mb-3">
+              <span>⚛️</span> Góc nhìn React: Implicit Return, Bẫy trả về Object &amp; Hàm ẩn danh trong JSX
+            </div>
+            <div class="overflow-x-auto mb-4 rounded-xl border border-cyan-500/25">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 uppercase">
+                  <tr><th class="px-3 py-2">Trường hợp Arrow Function</th><th class="px-3 py-2">Cú pháp rút gọn</th><th class="px-3 py-2">Lưu ý quan trọng</th></tr>
+                </thead>
+                <tbody class="divide-y divide-cyan-500/20 bg-white/70 dark:bg-slate-900/70 font-mono">
+                  <tr><td class="px-3 py-2 font-sans">1 tham số, 1 biểu thức</td><td class="px-3 py-2">x =&gt; x * 2</td><td class="px-3 py-2 font-sans">Bỏ được cả <code>()</code> lẫn <code>{ return }</code></td></tr>
+                  <tr><td class="px-3 py-2 font-sans">0 hoặc &ge; 2 tham số</td><td class="px-3 py-2">() =&gt; "Hi" / (a, b) =&gt; a + b</td><td class="px-3 py-2 font-sans">Bắt buộc giữ cặp <code>()</code></td></tr>
+                  <tr><td class="px-3 py-2 font-sans text-rose-500 font-bold">⚠️ Trả về Object (Implicit)</td><td class="px-3 py-2 text-emerald-500 font-bold">name =&gt; ({ name })</td><td class="px-3 py-2 font-sans">Phải bọc <code>()</code> ngoài <code>{}</code>, không thì JS tưởng là thân hàm và trả về <code>undefined</code>!</td></tr>
+                  <tr><td class="px-3 py-2 font-sans">Handler có tham số trong JSX</td><td class="px-3 py-2">onClick={() =&gt; del(id)}</td><td class="px-3 py-2 font-sans">Bọc trong <code>() =&gt;</code> để chờ bấm mới chạy (viết <code>onClick={del(id)}</code> sẽ tự chạy ngay lúc render!)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 11 -->
+          <div class="rounded-2xl border-2 border-emerald-500/40 bg-white dark:bg-slate-900 p-5 sm:p-6 mb-8 space-y-6">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">⚙️</span>
+              <h3 class="font-extrabold text-lg">Phòng Lab 11: Default Param, Rest Param &amp; Bẫy Arrow Return Object</h3>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <p class="text-xs font-bold uppercase text-slate-500 mb-2">1. Default Parameter: <code>greet(name = "bạn")</code></p>
+                <input id="l11Name" type="text" placeholder="Để trống để xem giá trị mặc định..." oninput="lab11Default()" class="w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm mb-2" />
+                <div id="l11DefOut" class="p-3 rounded-lg bg-slate-950 text-emerald-400 font-mono text-xs"></div>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase text-slate-500 mb-2">2. Rest Parameter: <code>sum(...nums)</code></p>
+                <input id="l11Nums" type="text" value="10, 20, 5, 15" oninput="lab11Rest()" class="w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-mono mb-2" />
+                <div id="l11RestOut" class="p-3 rounded-lg bg-slate-950 text-amber-400 font-mono text-xs"></div>
+              </div>
+            </div>
+
+            <!-- Arrow Object Return Trap -->
+            <div class="pt-5 border-t border-slate-200 dark:border-slate-800">
+              <p class="text-xs font-bold uppercase text-cyan-500 mb-2">3. ⚛️ Soi bẫy Implicit Return Object trong Arrow Function</p>
+              <div class="flex flex-wrap gap-2 mb-3">
+                <button onclick="lab11Arrow('bug')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-500 font-mono text-xs font-bold hover:bg-rose-500/25">const make = n =&gt; { name: n }</button>
+                <button onclick="lab11Arrow('fix')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-500 font-mono text-xs font-bold hover:bg-emerald-500/25">const make = n =&gt; ({ name: n })</button>
+              </div>
+              <div id="l11ArrowOut" class="p-3.5 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs leading-relaxed"></div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900 dark:bg-slate-800/70 text-slate-100 p-5 border border-slate-700">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">✨ Tóm tắt nhanh — Chương 11</div>
+            <ul class="space-y-1.5 text-sm text-slate-300 list-disc pl-5">
+              <li>Hàm hiện thực nguyên lý <strong>DRY</strong> — đóng gói logic để tái sử dụng.</li>
+              <li><strong>Arrow Function</strong> là mặc định trong React: dùng <code>() =&gt; ({ ... })</code> khi implicit return Object và <code>onClick={() =&gt; fn(id)}</code> cho handler có tham số.</li>
+              <li><strong>Default Parameter</strong> ngăn lỗi tính toán khi thiếu đối số; <strong>Rest Parameter (<code>...</code>)</strong> gom đối số thành mảng.</li>
+              <li>Function Declaration được hoist và có <code>this</code> riêng; Arrow Function thì không.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ==================== PHỤ LỤC: CHEATSHEET & QUIZ ==================== -->
+        <section id="ch-12" class="chapter-section">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-purple-500/15 text-purple-600 dark:text-purple-400">PHỤ LỤC</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Tra cứu nhanh &amp; Kiểm tra kiến thức</span>
+          </div>
+          <h2 class="text-3xl font-extrabold tracking-tight mb-4">JS Cheatsheet &amp; Mini Quiz</h2>
+
+          <div class="mb-6">
+            <input id="cheatSearch" type="text" oninput="filterCheat()" placeholder="🔍 Tìm nhanh cú pháp (vd: falsy, typeof, arrow, ??, react, jsx)..." class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          </div>
+
+          <div id="cheatGrid" class="grid sm:grid-cols-2 gap-4 mb-10"></div>
+
+          <!-- Mini Quiz -->
+          <div class="rounded-2xl border-2 border-purple-500/40 bg-white dark:bg-slate-900 p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">🎯</span>
+                <h3 class="font-extrabold text-lg">Mini Quiz: 8 Cạm Bẫy Kinh Điển (JS + React)</h3>
+              </div>
+              <span id="quizScore" class="px-3 py-1 rounded-full bg-purple-500/15 text-purple-500 font-bold text-xs">Điểm: 0 / 8</span>
+            </div>
+            <div id="quizContainer" class="space-y-4"></div>
+          </div>
+        </section>
+
+        <!-- Bottom Chapter Controls -->
+        <div class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+          <button id="prevBtn" onclick="navigate(-1)" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-semibold text-sm transition disabled:opacity-40">
+            ← Chương trước
+          </button>
+          <button id="completeBtn" onclick="toggleCompleteCurrent()" class="px-5 py-2.5 rounded-xl font-bold text-sm transition border-2">
+            ✓ Đánh dấu hoàn thành
+          </button>
+          <button id="nextBtn" onclick="navigate(1)" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition disabled:opacity-40">
+            Chương tiếp theo →
+          </button>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+<script>
+  const CHAPTERS = [
+    { id: 1, part: 'PHẦN I · NỀN TẢNG', num: '01', title: 'Biến & var / let / const' },
+    { id: 2, part: 'PHẦN I · NỀN TẢNG', num: '02', title: 'Scope — Phạm vi của biến' },
+    { id: 3, part: 'PHẦN I · NỀN TẢNG', num: '03', title: 'Hoisting & TDZ' },
+    { id: 4, part: 'PHẦN I · NỀN TẢNG', num: '04', title: 'Kiểu dữ liệu (Primitive vs Ref)' },
+    { id: 5, part: 'PHẦN I · NỀN TẢNG', num: '05', title: 'Ép kiểu, Truthy & Falsy' },
+    { id: 6, part: 'PHẦN II · TOÁN TỬ', num: '06', title: 'Số học, Gán & i++ / ++i' },
+    { id: 7, part: 'PHẦN II · TOÁN TỬ', num: '07', title: 'So sánh, Logic, ?? & ?. ⚛️' },
+    { id: 8, part: 'PHẦN II · TOÁN TỬ', num: '08', title: 'Template Literal (Chuỗi)' },
+    { id: 9, part: 'PHẦN III · LUỒNG & HÀM', num: '09', title: 'Câu lệnh điều kiện ⚛️' },
+    { id: 10, part: 'PHẦN III · LUỒNG & HÀM', num: '10', title: 'Vòng lặp (Loops)' },
+    { id: 11, part: 'PHẦN III · LUỒNG & HÀM', num: '11', title: 'Hàm & Arrow Function ⚛️' },
+    { id: 12, part: 'PHỤ LỤC', num: '★', title: 'Cheatsheet & Mini Quiz' }
+  ];
+
+  let currentChapter = Number(localStorage.getItem('js_basic_current')) || 1;
+  let completedSet = new Set(JSON.parse(localStorage.getItem('js_basic_done') || '[]'));
+
+  function initTheme() {
+    const saved = localStorage.getItem('js_basic_theme');
+    if (saved === 'light') document.documentElement.classList.remove('dark');
+    else document.documentElement.classList.add('dark');
+    updateThemeIcons();
+  }
+  function toggleTheme() {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('js_basic_theme', isDark ? 'dark' : 'light');
+    updateThemeIcons();
+  }
+  function updateThemeIcons() {
+    const isDark = document.documentElement.classList.contains('dark');
+    document.querySelectorAll('.theme-icon').forEach(el => el.textContent = isDark ? '☀️' : '🌙');
+  }
+  function toggleSidebar(open) {
+    const sb = document.getElementById('sidebar');
+    const ov = document.getElementById('mobileOverlay');
+    if (open) { sb.classList.remove('-translate-x-full'); ov.classList.remove('hidden'); }
+    else { sb.classList.add('-translate-x-full'); ov.classList.add('hidden'); }
+  }
+
+  function renderSidebar() {
+    const nav = document.getElementById('sidebarNav');
+    const parts = [...new Set(CHAPTERS.map(c => c.part))];
+    nav.innerHTML = parts.map(part => {
+      const items = CHAPTERS.filter(c => c.part === part).map(c => {
+        const active = c.id === currentChapter;
+        const done = completedSet.has(c.id);
+        return `
+          <button onclick="goToChapter(${c.id})" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left transition ${
+            active
+              ? 'bg-amber-400/20 text-amber-600 dark:text-amber-300 font-bold'
+              : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+          }">
+            <span class="w-6 h-6 rounded-md text-xs font-mono font-bold flex items-center justify-center shrink-0 ${
+              done ? 'bg-emerald-500 text-white' : active ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 dark:bg-slate-800 text-slate-500'
+            }">${done ? '✓' : c.num}</span>
+            <span class="truncate">${c.title}</span>
+          </button>
+        `;
+      }).join('');
+      return `<div><div class="px-3 mb-1.5 text-[11px] font-extrabold tracking-wider text-slate-400 uppercase">${part}</div><div class="space-y-0.5">${items}</div></div>`;
+    }).join('');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const doneCount = [...completedSet].filter(id => id <= 11).length;
+    const pct = Math.round((doneCount / 11) * 100);
+    document.getElementById('progressText').textContent = `${doneCount}/11 (${pct}%)`;
+    document.getElementById('progressBar').style.width = `${pct}%`;
+  }
+
+  function goToChapter(id) {
+    currentChapter = id;
+    localStorage.setItem('js_basic_current', id);
+    document.querySelectorAll('.chapter-section').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById(`ch-${id}`);
+    if (target) target.classList.add('active');
+
+    document.getElementById('prevBtn').disabled = id <= 1;
+    document.getElementById('nextBtn').disabled = id >= CHAPTERS.length;
+
+    const cBtn = document.getElementById('completeBtn');
+    if (id === 12) {
+      cBtn.style.display = 'none';
+    } else {
+      cBtn.style.display = 'inline-flex';
+      const done = completedSet.has(id);
+      cBtn.textContent = done ? '✓ Đã hoàn thành chương này' : '○ Đánh dấu hoàn thành';
+      cBtn.className = done
+        ? 'px-5 py-2.5 rounded-xl font-bold text-sm transition border-2 bg-emerald-500/15 border-emerald-500 text-emerald-600 dark:text-emerald-400'
+        : 'px-5 py-2.5 rounded-xl font-bold text-sm transition border-2 border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-slate-700 dark:text-slate-200';
+    }
+
+    renderSidebar();
+    toggleSidebar(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function navigate(delta) {
+    const next = currentChapter + delta;
+    if (next >= 1 && next <= CHAPTERS.length) goToChapter(next);
+  }
+
+  function toggleCompleteCurrent() {
+    if (completedSet.has(currentChapter)) completedSet.delete(currentChapter);
+    else completedSet.add(currentChapter);
+    localStorage.setItem('js_basic_done', JSON.stringify([...completedSet]));
+    goToChapter(currentChapter);
+  }
+
+  function resetProgress() {
+    if (!confirm('Xóa toàn bộ tiến độ đã đánh dấu?')) return;
+    completedSet.clear();
+    localStorage.removeItem('js_basic_done');
+    goToChapter(currentChapter);
+  }
+
+  function copyCode(btn) {
+    const text = btn.closest('.code-box').querySelector('pre').innerText;
+    navigator.clipboard.writeText(text);
+    const old = btn.textContent;
+    btn.textContent = '✅ Đã copy';
+    setTimeout(() => btn.textContent = old, 1400);
+  }
+
+  // ==================== LABS 01-11 ====================
+  function lab1Action(type) {
+    const out = document.getElementById('lab1Output');
+    if (type === 'mutate') {
+      out.innerHTML = `<span class="text-emerald-400">✅ THÀNH CÔNG!</span>\nuser hiện tại: { name: "Bình" }\n<span class="text-slate-400">// const chỉ khóa biển tên user, không khóa nội dung bên trong object.</span>`;
+    } else if (type === 'reassign') {
+      out.innerHTML = `<span class="text-rose-400">❌ TypeError: Assignment to constant variable.</span>\n<span class="text-slate-400">// Không thể ép const user trỏ sang một object hoàn toàn mới!</span>`;
+    } else {
+      out.innerHTML = `<span class="text-rose-400">❌ TypeError: Assignment to constant variable.</span>\n<span class="text-slate-400">// Biến const lưu số (primitive) không thể gán lại giá trị khác.</span>`;
+    }
+  }
+  function checkVarName() {
+    const val = document.getElementById('varNameInput').value.trim();
+    const res = document.getElementById('varNameResult');
+    if (!val) { res.innerHTML = 'Nhập một tên biến bất kỳ để kiểm tra quy tắc JavaScript.'; return; }
+    const reserved = new Set(['let','const','var','function','if','else','for','while','return','class','switch','case','break','continue','true','false','null']);
+    if (reserved.has(val)) {
+      res.innerHTML = `<span class="text-rose-500 font-bold">❌ Không hợp lệ:</span> <code>${val}</code> là từ khóa (keyword) dành riêng của JS.`;
+    } else if (/^[0-9]/.test(val)) {
+      res.innerHTML = `<span class="text-rose-500 font-bold">❌ Không hợp lệ:</span> Tên biến không được bắt đầu bằng chữ số.`;
+    } else if (!/^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(val)) {
+      res.innerHTML = `<span class="text-rose-500 font-bold">❌ Không hợp lệ:</span> Chứa ký tự đặc biệt hoặc khoảng trắng (tránh dấu gạch ngang <code>-</code>).`;
+    } else if (/^[a-z][a-zA-Z0-9]*$/.test(val)) {
+      res.innerHTML = `<span class="text-emerald-500 font-bold">✅ Hợp lệ &amp; Đạt chuẩn camelCase!</span>`;
+    } else {
+      res.innerHTML = `<span class="text-amber-500 font-bold">⚠️ Hợp lệ về cú pháp</span>, nhưng nên viết theo chuẩn <strong>camelCase</strong> (vd: <code>userAge</code>) cho biến thường.`;
+    }
+  }
+
+  function lab2Select(scope) {
+    ['global','func','block'].forEach(s => {
+      const b = document.getElementById(`btn-scope-${s}`);
+      b.className = s === scope
+        ? 'p-3 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-left transition'
+        : 'p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-amber-400 text-left transition';
+    });
+    const view = document.getElementById('lab2View');
+    if (scope === 'global') {
+      view.innerHTML = `<span class="text-amber-400 font-bold">📍 Đang đứng ở: GLOBAL SCOPE</span>\n` +
+        `• app    → <span class="text-emerald-400">✅ Thấy ("JS")</span>\n` +
+        `• user   → <span class="text-rose-400">❌ ReferenceError (Nằm trong phòng hàm main)</span>\n` +
+        `• secret → <span class="text-rose-400">❌ ReferenceError (Bị khóa trong block if)</span>\n` +
+        `• leak   → <span class="text-rose-400">❌ Không thấy ở Global (bị chặn bởi hàm main)</span>`;
+    } else if (scope === 'func') {
+      view.innerHTML = `<span class="text-sky-400 font-bold">📍 Đang đứng ở: FUNCTION SCOPE (main)</span>\n` +
+        `• app    → <span class="text-emerald-400">✅ Thấy ("JS") — Nhìn ra Global qua Scope Chain</span>\n` +
+        `• user   → <span class="text-emerald-400">✅ Thấy ("An") — Biến của chính hàm này</span>\n` +
+        `• secret → <span class="text-rose-400">❌ ReferenceError — let bị khóa chặt trong block if {}</span>\n` +
+        `• leak   → <span class="text-amber-400">⚠️ THẤY ("OOPS") — var phớt lờ block if và rò rỉ ra hàm!</span>`;
+    } else {
+      view.innerHTML = `<span class="text-emerald-400 font-bold">📍 Đang đứng ở: BLOCK SCOPE (if {})</span>\n` +
+        `• secret → <span class="text-emerald-400">✅ Thấy (99) — Tại chỗ</span>\n` +
+        `• leak   → <span class="text-emerald-400">✅ Thấy ("OOPS") — Tại chỗ</span>\n` +
+        `• user   → <span class="text-emerald-400">✅ Thấy ("An") — Đi 1 bước ra hàm cha</span>\n` +
+        `• app    → <span class="text-emerald-400">✅ Thấy ("JS") — Đi 2 bước ra Global</span>`;
+    }
+  }
+
+  function lab3Run(mode) {
+    const w = document.getElementById('lab3Written');
+    const e = document.getElementById('lab3Engine');
+    const data = {
+      var: [`console.log(name);\nvar name = "An";\nconsole.log(name);`, `var name; // ⬆️ Nâng khai báo lên đầu = undefined\nconsole.log(name); // 👉 undefined\nname = "An";\nconsole.log(name); // 👉 "An"`],
+      let: [`console.log(score);\nlet score = 100;`, `// ⛔ Vùng TDZ cho 'score' bắt đầu từ đầu block\nconsole.log(score);\n// ❌ ReferenceError: Cannot access 'score' before initialization`],
+      decl: [`sayHi();\nfunction sayHi() {\n  return "Xin chào!";\n}`, `function sayHi() { ... } // ⬆️ Nâng TOÀN BỘ thân hàm\nsayHi(); // ✅ Chạy ngon → "Xin chào!"`],
+      arrow: [`sayBye();\nconst sayBye = () => "Bye!";`, `// ⛔ const sayBye nằm trong TDZ\nsayBye();\n// ❌ ReferenceError: Cannot access 'sayBye' before initialization`]
+    };
+    w.textContent = data[mode][0];
+    e.textContent = data[mode][1];
+  }
+
+  let l4Mode = 'ref', l4U1 = { name: 'An' }, l4U2 = l4U1;
+  function lab4Mode(m) {
+    l4Mode = m;
+    document.getElementById('lab4RefBtn').className = m === 'ref' ? 'px-3 py-1.5 rounded-lg bg-rose-500 text-white text-xs font-bold' : 'px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold';
+    document.getElementById('lab4CopyBtn').className = m === 'copy' ? 'px-3 py-1.5 rounded-lg bg-emerald-500 text-white text-xs font-bold' : 'px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold';
+    lab4Reset();
+  }
+  function lab4Reset() { l4U1 = { name: 'An' }; l4U2 = l4Mode === 'ref' ? l4U1 : { ...l4U1 }; lab4Render(); }
+  function lab4Mutate() { l4U2.name = 'Bình'; lab4Render(); }
+  function lab4Render() {
+    const v = document.getElementById('lab4MemView');
+    const same = l4Mode === 'ref';
+    v.innerHTML =
+      `user1 → địa chỉ <span class="text-amber-400">0x001</span> → { name: <span class="${l4U1.name === 'Bình' ? 'text-rose-400 font-bold' : 'text-emerald-400'}">"${l4U1.name}"</span> }\n` +
+      `user2 → địa chỉ <span class="${same ? 'text-amber-400' : 'text-sky-400'}">${same ? '0x001 (TRÙNG!)' : '0x002 (MỚI)'}</span> → { name: <span class="text-sky-400">"${l4U2.name}"</span> }\n\n` +
+      `<span class="text-slate-400">${same ? '// Sửa user2 làm user1 đổi theo vì chung 1 vùng nhớ!' : '// Độc lập hoàn toàn nhờ Spread Operator { ...user1 }!'}</span>`;
+  }
+  function lab4TypeOf(expr) {
+    const map = {
+      '"An"': { t: '"string"', arr: false, note: 'Kiểu chuỗi nguyên thủy.' },
+      '42': { t: '"number"', arr: false, note: 'Số nguyên và số thực đều là number.' },
+      'NaN': { t: '"number"', arr: false, note: '⚠️ Bất ngờ: NaN (Not a Number) lại có typeof là "number"!' },
+      'null': { t: '"object"', arr: false, note: '⚠️ Bug lịch sử năm 1995! Kiểm tra null bằng val === null.' },
+      'undefined': { t: '"undefined"', arr: false, note: 'Biến đã khai báo nhưng chưa gán giá trị.' },
+      '[1,2]': { t: '"object"', arr: true, note: '⚠️ Mảng là object đặc biệt → luôn dùng Array.isArray()!' },
+      '() => {}': { t: '"function"', arr: false, note: 'Hàm thuộc nhóm Reference nhưng typeof trả về "function".' },
+    };
+    const info = map[expr];
+    document.getElementById('lab4TypeOut').innerHTML =
+      `typeof ${expr}        → <span class="text-amber-400 font-bold">${info.t}</span>\n` +
+      `Array.isArray(${expr}) → <span class="${info.arr ? 'text-emerald-400' : 'text-slate-400'} font-bold">${info.arr}</span>\n\n` +
+      `<span class="text-sky-300">${info.note}</span>`;
+  }
+
+  function lab5Eval(expr) {
+    const explanations = {
+      '"5" + 3': ['"53" (string)', 'Toán tử + thấy có chuỗi nên ưu tiên NỐI CHUỖI.'],
+      '"10" - 3': ['7 (number)', 'Toán tử -, *, / luôn ép chuỗi số về kiểu Number để tính.'],
+      'Boolean([])': ['true (TRUTHY)', 'Cú lừa kinh điển! Mảng rỗng [] là Object nên luôn là Truthy.'],
+      'Boolean("0")': ['true (TRUTHY)', 'Chuỗi có 1 ký tự "0" (không rỗng) nên là Truthy, khác với số 0!'],
+      'Boolean(0)': ['false (FALSY)', 'Số 0 nằm trong danh sách 8 giá trị Falsy.'],
+      'NaN === NaN': ['false', 'Theo chuẩn IEEE 754, NaN là giá trị duy nhất trong JS không bằng chính nó!'],
+      'Number.isNaN(NaN)': ['true', 'Cách chuẩn xác nhất để kiểm tra một giá trị có phải NaN hay không.']
+    };
+    const [res, note] = explanations[expr];
+    document.getElementById('lab5Out').innerHTML =
+      `<span class="text-slate-400">&gt;</span> ${expr}\n<span class="text-emerald-400 font-bold">⇒ ${res}</span>\n\n<span class="text-amber-300">💡 ${note}</span>`;
+  }
+
+  function lab6Run() {
+    const init = Number(document.getElementById('lab6Init').value) || 0;
+    document.getElementById('lab6Out').innerHTML = `
+      <div class="p-4 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs border border-amber-500/30">
+        <div class="text-amber-400 font-sans font-bold mb-2">Post-increment: let a = i++;</div>
+        let i = ${init};<br/>let a = i++;<br/>
+        <span class="text-emerald-400">→ a = ${init}</span> <span class="text-slate-400">(lấy giá trị cũ)</span><br/>
+        <span class="text-sky-400">→ i = ${init + 1}</span> <span class="text-slate-400">(tăng sau đó)</span>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs border border-emerald-500/30">
+        <div class="text-emerald-400 font-sans font-bold mb-2">Pre-increment: let b = ++i;</div>
+        let i = ${init};<br/>let b = ++i;<br/>
+        <span class="text-emerald-400">→ b = ${init + 1}</span> <span class="text-slate-400">(tăng trước rồi lấy)</span><br/>
+        <span class="text-sky-400">→ i = ${init + 1}</span>
+      </div>`;
+  }
+
+  function lab7Compare(a, b) {
+    const vals = { '5': 5, '"5"': "5", '0': 0, 'false': false, '""': "", 'null': null, 'undefined': undefined };
+    const va = vals[a], vb = vals[b];
+    const loose = (va == vb), strict = (va === vb);
+    document.getElementById('lab7CompOut').innerHTML =
+      `${a} == ${b}   → <span class="${loose ? 'text-amber-400' : 'text-slate-400'} font-bold">${loose}</span> <span class="text-slate-400">(ép kiểu ngầm)</span>\n` +
+      `${a} === ${b}  → <span class="${strict ? 'text-emerald-400' : 'text-rose-400'} font-bold">${strict}</span> <span class="text-slate-400">(so cả giá trị &amp; kiểu)</span>`;
+  }
+  function lab7Nullish(val) {
+    const label = val === '' ? '""' : String(val);
+    const fmt = v => v === '' ? '""' : typeof v === 'string' ? `"${v}"` : String(v);
+    document.getElementById('lab7NullOut').innerHTML =
+      `val = ${label}\nval || "Mặc định" → <span class="text-rose-400 font-bold">${fmt(val || "Mặc định")}</span>\nval ?? "Mặc định" → <span class="text-emerald-400 font-bold">${fmt(val ?? "Mặc định")}</span>`;
+  }
+  function lab7React(count) {
+    const out = document.getElementById('lab7ReactOut');
+    out.innerHTML = `
+      <div class="p-3.5 rounded-xl bg-slate-950 border ${count === 0 ? 'border-rose-500/60' : 'border-slate-700'} font-mono text-xs">
+        <div class="text-rose-400 font-sans font-bold mb-1.5">❌ Cách dính bẫy: {cartCount &amp;&amp; &lt;Badge /&gt;}</div>
+        <div class="p-2.5 rounded bg-slate-900 text-slate-100">
+          UI hiển thị: ${count === 0 ? '<span class="px-1.5 py-0.5 rounded bg-rose-500/30 text-rose-300 font-bold">0</span> <span class="text-rose-400 font-sans">← Lộ số 0 thừa thãi!</span>' : '<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-bold">🛒 3 món</span>'}
+        </div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-slate-950 border border-emerald-500/60 font-mono text-xs">
+        <div class="text-emerald-400 font-sans font-bold mb-1.5">✅ Cách chuẩn: {cartCount &gt; 0 &amp;&amp; &lt;Badge /&gt;}</div>
+        <div class="p-2.5 rounded bg-slate-900 text-slate-100">
+          UI hiển thị: ${count === 0 ? '<span class="text-slate-400 font-sans italic">(Ẩn hoàn toàn — sạch đẹp!)</span>' : '<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-bold">🛒 3 món</span>'}
+        </div>
+      </div>`;
+  }
+
+  function lab8Update() {
+    const name = document.getElementById('l8Name').value || 'Bạn';
+    const price = Number(document.getElementById('l8Price').value) || 0;
+    const qty = Number(document.getElementById('l8Qty').value) || 1;
+    const total = price * qty;
+    document.getElementById('lab8Out').textContent =
+      `Xin chào ${name}!\nTổng tiền: ${total.toLocaleString('vi-VN')}đ\nHạng: ${total >= 300000 ? 'VIP 🌟' : 'Thường'}`;
+  }
+
+  function lab9Score() {
+    const s = Number(document.getElementById('l9Score').value);
+    document.getElementById('l9ScoreVal').textContent = s.toFixed(1);
+    const branches = [
+      { cond: 'if (score >= 8)', ok: s >= 8, res: '"Giỏi 🏆"' },
+      { cond: 'else if (score >= 6.5)', ok: s < 8 && s >= 6.5, res: '"Khá 👍"' },
+      { cond: 'else if (score >= 5)', ok: s < 6.5 && s >= 5, res: '"Trung bình"' },
+      { cond: 'else', ok: s < 5, res: '"Chưa đạt"' },
+    ];
+    document.getElementById('l9IfTrace').innerHTML = branches.map(b => `
+      <div class="px-3 py-2 rounded-lg border ${b.ok ? 'bg-emerald-500/15 border-emerald-500 text-emerald-600 dark:text-emerald-300 font-bold' : 'bg-slate-100 dark:bg-slate-800/50 border-transparent text-slate-400'}">
+        ${b.ok ? '▶ ' : '   '}${b.cond} → ${b.res}
+      </div>`).join('');
+  }
+  function lab9Switch() {
+    const hasBreak = document.getElementById('l9Break').checked;
+    const day = Number(document.getElementById('l9Day').value);
+    const logs = [];
+    if (hasBreak) {
+      const names = { 1: 'Thứ 2', 2: 'Thứ 3', 3: 'Thứ 4' };
+      logs.push(`✅ Chỉ in: "${names[day]}" rồi gặp break; thoát ngay.`);
+    } else {
+      const names = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'default: Cuối tuần'];
+      logs.push(`⚠️ FALL-THROUGH (trôi tuột qua các nhánh dưới!):`);
+      names.slice(day - 1).forEach(r => logs.push(`   console.log("${r}")`));
+    }
+    document.getElementById('l9SwitchOut').textContent = logs.join('\n');
+  }
+
+  function lab10Run(mode) {
+    const viz = document.getElementById('lab10Viz');
+    const log = document.getElementById('lab10Log');
+    let boxes = '', stopped = false;
+    const printed = [];
+    for (let i = 1; i <= 8; i++) {
+      let state = 'run';
+      if (stopped) state = 'dead';
+      else if (mode === 'continue' && i % 2 === 0) state = 'skip';
+      else if (mode === 'break' && i === 5) { state = 'stop'; stopped = true; }
+      else printed.push(i);
+      const styles = {
+        run: 'bg-emerald-500/20 border-emerald-500 text-emerald-500',
+        skip: 'bg-sky-500/15 border-sky-500/40 text-sky-400 line-through opacity-75',
+        stop: 'bg-rose-500/20 border-rose-500 text-rose-500 font-extrabold',
+        dead: 'bg-slate-200 dark:bg-slate-800 border-transparent text-slate-400 opacity-40'
+      };
+      const tag = { run: 'IN', skip: 'SKIP', stop: 'BREAK', dead: '—' }[state];
+      boxes += `<div class="p-2 rounded-lg border text-center font-mono text-xs ${styles[state]}"><div class="font-bold text-sm">${i}</div><div class="text-[10px]">${tag}</div></div>`;
+    }
+    viz.innerHTML = boxes;
+    log.textContent = `Console output: [ ${printed.join(', ')} ]`;
+  }
+
+  function lab11Default() {
+    const raw = document.getElementById('l11Name').value.trim();
+    document.getElementById('l11DefOut').textContent = `greet(${raw ? `"${raw}"` : ''}) ⇒ "Xin chào ${raw || 'bạn'}!"`;
+  }
+  function lab11Rest() {
+    const nums = document.getElementById('l11Nums').value.split(',').map(s => Number(s.trim())).filter(n => !Number.isNaN(n));
+    document.getElementById('l11RestOut').textContent = `numbers = [${nums.join(', ')}]\nsum(...numbers) ⇒ ${nums.reduce((a, b) => a + b, 0)}`;
+  }
+  function lab11Arrow(mode) {
+    const out = document.getElementById('l11ArrowOut');
+    if (mode === 'bug') {
+      out.innerHTML = `make("An") ⇒ <span class="text-rose-400 font-bold">undefined</span>\n<span class="text-slate-400">// JS hiểu cặp { } là thân hàm (code block) không có lệnh return!</span>`;
+    } else {
+      out.innerHTML = `make("An") ⇒ <span class="text-emerald-400 font-bold">{ name: "An" }</span>\n<span class="text-slate-400">// Bọc ngoặc tròn ({ ... }) ép JS hiểu đây là biểu thức Object cần return!</span>`;
+    }
+  }
+
+  // ==================== CHEATSHEET & QUIZ ====================
+  const CHEATS = [
+    { tag: 'biến const let var', title: 'Khai báo biến', code: 'const PI = 3.14; // mặc định\nlet score = 0;   // cần gán lại' },
+    { tag: 'typeof array null kiểu dữ liệu', title: 'Kiểm tra kiểu dữ liệu', code: 'typeof "hi"          // "string"\ntypeof null          // "object" (bug)\nArray.isArray([1,2]) // true' },
+    { tag: 'falsy truthy ép kiểu nan', title: '8 Giá trị Falsy & NaN', code: '// false, 0, -0, 0n, "", null, undefined, NaN\nNumber.isNaN(NaN) // true' },
+    { tag: 'so sánh === == ?? ?. optional chaining nullish', title: 'So sánh & Toán tử hiện đại', code: '5 === "5"      // false (ưu tiên)\n0 ?? "mặc định" // 0\nuser?.profile?.name // an toàn' },
+    { tag: 'react jsx && conditional rendering bẫy số 0', title: '⚛️ React: Render điều kiện & Ternary', code: '{count > 0 && <Badge />} // tránh in số 0\n{isLogin ? <Home /> : <Login />}' },
+    { tag: 'react jsx arrow function implicit return object onclick', title: '⚛️ React: Arrow Return Object & onClick', code: 'const make = n => ({ name: n });\n<button onClick={() => del(id)}>Xóa</button>' },
+    { tag: 'template literal chuỗi backtick', title: 'Template Literal', code: 'const s = `Chào ${ten}, tổng ${gia * sl}đ`;' },
+    { tag: 'vòng lặp for while for of for in foreach break continue', title: 'Vòng lặp phổ biến', code: 'for (const x of arr) {} // giá trị\nfor (const k in obj) {} // key\nbreak; continue;' },
+    { tag: 'hàm function arrow default rest', title: 'Arrow Function & Rest', code: 'const sum = (...nums) => nums.reduce((a,b) => a+b, 0);' }
+  ];
+  function filterCheat() {
+    const q = (document.getElementById('cheatSearch')?.value || '').toLowerCase();
+    const list = CHEATS.filter(c => (c.title + ' ' + c.tag + ' ' + c.code).toLowerCase().includes(q));
+    document.getElementById('cheatGrid').innerHTML = list.map(c => `
+      <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <div class="font-bold text-sm ${c.title.startsWith('⚛️') ? 'text-cyan-500' : 'text-amber-500'} mb-2">${c.title}</div>
+        <pre class="p-3 rounded-lg bg-slate-950 text-slate-200 font-mono text-xs overflow-x-auto leading-relaxed">${c.code}</pre>
+      </div>`).join('');
+  }
+
+  const QUIZ = [
+    { q: '1. Kết quả của typeof null trong JavaScript là gì?', opts: ['"null"', '"undefined"', '"object"', '"boolean"'], ans: 2, exp: 'Bug lịch sử từ năm 1995: typeof null trả về "object".' },
+    { q: '2. Biểu thức nào sau đây trả về TRUE?', opts: ['Boolean(0)', 'Boolean("")', 'Boolean([])', 'NaN === NaN'], ans: 2, exp: 'Mảng rỗng [] là Object nên luôn là Truthy!' },
+    { q: '3. Kết quả của: 0 ?? "Mặc định" là gì?', opts: ['0', '"Mặc định"', 'false', 'undefined'], ans: 0, exp: 'Toán tử ?? chỉ fallback khi gặp null hoặc undefined, nên tôn trọng số 0.' },
+    { q: '4. Cho let i = 5; let a = i++; Giá trị của a và i lần lượt là?', opts: ['a = 6, i = 6', 'a = 5, i = 6', 'a = 5, i = 5', 'a = 6, i = 5'], ans: 1, exp: 'Post-increment (i++) trả giá trị cũ (5) cho a trước, rồi mới tăng i lên 6.' },
+    { q: '5. Điều gì xảy ra khi truy cập biến let trước dòng khai báo?', opts: ['Trả về undefined', 'Trả về null', 'Lỗi ReferenceError (TDZ)', 'Tự gán bằng 0'], ans: 2, exp: 'let và const rơi vào Temporal Dead Zone (TDZ) nên báo ReferenceError.' },
+    { q: '6. Vòng lặp nào đảm bảo chạy thân vòng lặp ÍT NHẤT 1 lần?', opts: ['for', 'while', 'do...while', 'forEach'], ans: 2, exp: 'do...while thực thi khối lệnh do trước rồi mới kiểm tra điều kiện while.' },
+    { q: '7. ⚛️ Trong React, khi count = 0, đoạn JSX {count && <Badge />} sẽ hiển thị gì?', opts: ['Không hiển thị gì', 'Hiển thị số 0 lên màn hình', 'Hiển thị <Badge />', 'Báo lỗi đỏ'], ans: 1, exp: '&& trả về chính số 0 (falsy) và React render số 0 ra UI. Hãy viết {count > 0 && <Badge />}.' },
+    { q: '8. ⚛️ Kết quả của const getObj = id => { id }; getObj(10) là gì?', opts: ['{ id: 10 }', '10', 'undefined', 'SyntaxError'], ans: 2, exp: 'Thiếu ngoặc tròn () bao quanh {} nên JS tưởng là thân hàm không có return → undefined. Phải viết id => ({ id }).' }
+  ];
+  const quizAnswers = {};
+  function renderQuiz() {
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = QUIZ.map((item, idx) => {
+      const picked = quizAnswers[idx];
+      return `
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <div class="font-bold text-sm mb-2.5">${item.q}</div>
+          <div class="grid sm:grid-cols-2 gap-2">
+            ${item.opts.map((opt, oi) => {
+              let cls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-purple-400';
+              if (picked !== undefined) {
+                if (oi === item.ans) cls = 'bg-emerald-500/20 border-emerald-500 text-emerald-600 dark:text-emerald-300 font-bold';
+                else if (oi === picked) cls = 'bg-rose-500/20 border-rose-500 text-rose-500';
+              }
+              return `<button onclick="pickQuiz(${idx}, ${oi})" class="px-3 py-2 rounded-lg border text-left font-mono text-xs transition ${cls}">${opt}</button>`;
+            }).join('')}
+          </div>
+          ${picked !== undefined ? `<div class="mt-2.5 text-xs ${picked === item.ans ? 'text-emerald-500' : 'text-amber-500'}">💡 ${item.exp}</div>` : ''}
+        </div>`;
+    }).join('');
+    const score = Object.keys(quizAnswers).filter(k => quizAnswers[k] === QUIZ[k].ans).length;
+    document.getElementById('quizScore').textContent = `Điểm: ${score} / ${QUIZ.length}`;
+  }
+  function pickQuiz(qIdx, oIdx) { quizAnswers[qIdx] = oIdx; renderQuiz(); }
+
+  initTheme();
+  goToChapter(currentChapter);
+  lab2Select('global');
+  lab3Run('var');
+  lab4Reset();
+  lab6Run();
+  lab7Compare('5', '"5"');
+  lab7Nullish(0);
+  lab7React(0);
+  lab8Update();
+  lab9Score();
+  lab9Switch();
+  lab10Run('continue');
+  lab11Default();
+  lab11Rest();
+  lab11Arrow('bug');
+  filterCheat();
+  renderQuiz();
+</script>
+</body>
+</html>
