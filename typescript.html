@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TypeScript Interactive Study Guide — Ghi chú TypeScript Tương Tác</title>
+  <title>Nhập Môn TypeScript 2.0 — Học Tập Tương Tác</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -112,7 +112,7 @@
       </button>
       <div class="flex items-center gap-2">
         <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-ts-500 text-white font-bold text-xs tracking-tight">TS</span>
-        <span class="font-bold text-sm">TypeScript Study Guide</span>
+        <span class="font-bold text-sm">Nhập Môn TypeScript 2.0</span>
       </div>
     </div>
     <button id="themeToggleMobile" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">
@@ -132,8 +132,8 @@
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-lg bg-ts-500 flex items-center justify-center text-white font-extrabold text-sm shadow-md shadow-ts-500/30">TS</div>
             <div>
-              <h1 class="font-bold text-sm leading-tight">TypeScript Study Guide</h1>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Ghi chú cá nhân • Interactive Lab</p>
+              <h1 class="font-bold text-sm leading-tight">Nhập Môn TypeScript</h1>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Ấn bản 2.0 • Interactive Lab</p>
             </div>
           </div>
           <button id="themeToggleDesktop" title="Chuyển sáng / tối" class="hidden lg:flex p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition">
@@ -159,7 +159,7 @@
 
       <!-- Sidebar Footer -->
       <div class="p-3 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 text-center">
-        Ghi chú TypeScript Tương Tác • Chạy trực tiếp trên trình duyệt
+        Giáo trình MTikCode 2.0 • Chạy trực tiếp trên trình duyệt
       </div>
     </aside>
 
@@ -400,7 +400,7 @@
             <!-- Hover Inspector -->
             <div class="p-4 rounded-xl bg-[#1e1e1e] border border-slate-700 font-mono text-xs leading-loose text-slate-200">
               <div class="text-slate-400 mb-2 font-sans text-xs">🔍 <strong>Hover Inspector:</strong> Rê chuột (hoặc chạm) vào các biến có gạch chân xanh để xem TS tự suy luận kiểu:</div>
-              <div><span class="tok-kw">let</span> <span class="hover-token tok-var" tabindex="0">userName<span class="hover-tip">let userName: <span class="text-emerald-400">string</span> (TS tự suy luận)</span></span> = <span class="tok-str">"typescript-dev"</span>;</div>
+              <div><span class="tok-kw">let</span> <span class="hover-token tok-var" tabindex="0">userName<span class="hover-tip">let userName: <span class="text-emerald-400">string</span> (TS tự suy luận)</span></span> = <span class="tok-str">"mtikcode"</span>;</div>
               <div><span class="tok-kw">let</span> <span class="hover-token tok-var" tabindex="0">count<span class="hover-tip">let count: <span class="text-emerald-400">number</span> (TS tự suy luận)</span></span> = <span class="tok-num">42</span>;</div>
               <div><span class="tok-kw">let</span> <span class="hover-token tok-var" tabindex="0">isActive<span class="hover-tip">let isActive: <span class="text-emerald-400">boolean</span> (TS tự suy luận)</span></span> = <span class="tok-kw">true</span>;</div>
             </div>
@@ -411,14 +411,14 @@
                 <div class="flex items-center gap-2">
                   <span class="text-xs font-semibold">Thử gán lại <code>userName</code> =</span>
                   <select id="ch2Val" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
-                    <option value="str">"nguyenvana" (string)</option>
+                    <option value="str">"typescript" (string)</option>
                     <option value="bool">true (boolean)</option>
                     <option value="num">42 (number)</option>
                   </select>
                 </div>
                 <button id="ch2Run" class="px-4 py-1.5 rounded-lg bg-ts-500 hover:bg-ts-600 text-white text-xs font-semibold">▶ Chạy so sánh JS vs TS</button>
               </div>
-              <p class="text-xs text-slate-500">Đoạn code: <code>let userName = "typescript-dev"; userName = [giá trị mới]; userName.toUpperCase();</code></p>
+              <p class="text-xs text-slate-500">Đoạn code: <code>let userName = "mtikcode"; userName = [giá trị mới]; userName.toUpperCase();</code></p>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div id="ch2JsOut" class="p-3 rounded-lg bg-slate-900 text-slate-300 font-mono text-xs border border-slate-700">Chế độ JavaScript thuần...</div>
                 <div id="ch2TsOut" class="p-3 rounded-lg bg-slate-900 text-slate-300 font-mono text-xs border border-slate-700">Chế độ TypeScript (tsc)...</div>
@@ -432,33 +432,194 @@
             const jsOut = document.getElementById('ch2JsOut');
             const tsOut = document.getElementById('ch2TsOut');
             if (val === 'str') {
-              jsOut.innerHTML = `<span class="text-emerald-400">✔ JS Runtime:</span><br/>"NGUYENVANA"`;
-              tsOut.innerHTML = `<span class="text-emerald-400">✔ TS Compile: 0 errors</span><br/>Runtime: "NGUYENVANA"`;
+              jsOut.innerHTML = `<span class="text-emerald-400">✔ JS Runtime:</span><br/>"TYPESCRIPT"`;
+              tsOut.innerHTML = `<span class="text-emerald-400">✔ TS Compile: 0 errors</span><br/>Runtime: "TYPESCRIPT"`;
             } else {
-// ... existing code ... -->
+              const typeName = val === 'bool' ? 'boolean' : 'number';
+              jsOut.innerHTML = `<span class="text-amber-400">⚠ JS cho phép gán tự do!</span><br/><span class="text-rose-400">✖ Runtime Crash: TypeError: userName.toUpperCase is not a function</span>`;
+              tsOut.innerHTML = `<span class="text-rose-400">✖ TS Compile Error (Chặn ngay lúc gõ):</span><br/>Type '${typeName}' is not assignable to type 'string'.`;
+            }
+          };
+          document.getElementById('ch2Run').onclick = run;
+          run();
+        },
+        takeaways: [
+          'JS có kiểu động (đổi kiểu tự do lúc chạy); TS có kiểu tĩnh (khóa cố định kiểu).',
+          'Type Inference giúp TS tự đoán kiểu từ giá trị khởi tạo, giảm công gõ code.'
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // CHƯƠNG 03
+      // -----------------------------------------------------------------------
+      {
+        num: '03',
+        title: 'Type Any & Unknown',
+        shortTitle: 'Type Any & Unknown',
+        subtitle: 'Cánh cửa thoát hiểm nguy hiểm any và lựa chọn an toàn thay thế là unknown.',
+        theory: `
+          <p class="leading-relaxed mb-4">
+            Khi bạn khai báo một biến mà <strong>không gán giá trị mặc định</strong> và cũng <strong>không khai báo kiểu</strong> (ví dụ: <code>let userNumber;</code>), TS không có thông tin để suy luận nên sẽ tự động gán kiểu <code>any</code>.
+          </p>
+          <p class="leading-relaxed mb-4">
+            Biến kiểu <code>any</code> vô hiệu hóa toàn bộ hệ thống kiểm tra kiểu — bạn gọi nhầm method không tồn tại thì TS vẫn nhắm mắt cho qua, dẫn tới crash ở runtime. Chỉ nên dùng <code>any</code> trong 3 trường hợp: <strong>migrate dự án JS cũ sang TS</strong>, dùng thư viện cũ chưa có type, hoặc prototype nhanh.
+          </p>
+          ${callout('expand', 'GIẢI PHÁP AN TOÀN: UNKNOWN', 'Khi thực sự chưa biết kiểu của dữ liệu (ví dụ dữ liệu từ API hoặc biến lỗi trong catch), hãy dùng <code>unknown</code>. Nó vẫn nhận mọi giá trị như <code>any</code>, nhưng <strong>bắt buộc bạn phải kiểm tra kiểu (<code>typeof</code>) trước khi sử dụng</strong>.')}
+        `,
         labHtml: `
           <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-semibold">Chọn kiểu mảng:</span>
-                <select id="ch4ArrType" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
-                  <option value="string[]">string[]</option>
-                  <option value="number[]">number[]</option>
-                  <option value="number[][]">number[][] (Ma trận)</option>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">1. Chọn kiểu biến</label>
+                <select id="ch3Type" class="w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
+                  <option value="any">let data: any</option>
+                  <option value="unknown">let data: unknown</option>
                 </select>
               </div>
-              <button id="ch4Reset" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-medium">Reset mảng</button>
+              <div>
+                <label class="block text-xs font-semibold mb-1">2. Giá trị thực tế (Runtime)</label>
+                <select id="ch3Val" class="w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
+                  <option value="num">3 (number)</option>
+                  <option value="str">"hello" (string)</option>
+                  <option value="bool">true (boolean)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">3. Gọi phương thức</label>
+                <select id="ch3Method" class="w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
+                  <option value="toUpperCase">data.toUpperCase()</option>
+                  <option value="sum">data.sum() (không tồn tại)</option>
+                </select>
+              </div>
             </div>
 
+            <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer select-none">
+              <input id="ch3Guard" type="checkbox" class="rounded border-slate-400 text-ts-500 focus:ring-ts-500" />
+              <span>Bọc trong kiểm tra an toàn: <code>if (typeof data === "string") { ... }</code></span>
+            </label>
+
+            <pre id="ch3Code" class="p-4 rounded-xl bg-[#1e1e1e] text-slate-200 font-mono text-xs border border-slate-700 overflow-x-auto"></pre>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 font-mono text-xs">
+                <div class="text-slate-400 mb-1 uppercase text-[10px]">Compile-time (tsc)</div>
+                <div id="ch3Tsc"></div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 font-mono text-xs">
+                <div class="text-slate-400 mb-1 uppercase text-[10px]">Runtime (Node)</div>
+                <div id="ch3Run"></div>
+              </div>
+            </div>
+          </div>
+        `,
+        initLab: () => {
+          const update = () => {
+            const t = document.getElementById('ch3Type').value;
+            const v = document.getElementById('ch3Val').value;
+            const m = document.getElementById('ch3Method').value;
+            const guard = document.getElementById('ch3Guard').checked;
+            const valLiteral = v === 'num' ? '3' : v === 'str' ? '"hello"' : 'true';
+
+            const codeEl = document.getElementById('ch3Code');
+            const tscEl = document.getElementById('ch3Tsc');
+            const runEl = document.getElementById('ch3Run');
+
+            let compileOk = true;
+            let tscMsg = '';
+            let runMsg = '';
+
+            if (t === 'any') {
+              compileOk = true;
+              tscMsg = `<span class="text-amber-400">⚠ 0 errors (Nguy hiểm: any đã tắt toàn bộ kiểm tra kiểu!)</span>`;
+              if (guard && v !== 'str') {
+                runMsg = `<span class="text-slate-400">(Không lọt vào nhánh if vì typeof data !== "string")</span>`;
+              } else if (m === 'toUpperCase' && v === 'str') {
+                runMsg = `<span class="text-emerald-400">✔ Output: "HELLO"</span>`;
+              } else {
+                runMsg = `<span class="text-rose-400">✖ CRASH! TypeError: data.${m} is not a function</span>`;
+              }
+            } else {
+              // unknown
+              if (!guard) {
+                compileOk = false;
+                tscMsg = `<span class="text-rose-400">✖ TS18046: 'data' is of type 'unknown'. Bắt buộc kiểm tra typeof trước khi gọi!</span>`;
+                runMsg = `<span class="text-slate-400">Đã bị tsc chặn trước khi chạy.</span>`;
+              } else {
+                if (m === 'sum') {
+                  compileOk = false;
+                  tscMsg = `<span class="text-rose-400">✖ TS2339: Property 'sum' does not exist on type 'string'.</span>`;
+                  runMsg = `<span class="text-slate-400">Đã bị tsc chặn!</span>`;
+                } else {
+                  compileOk = true;
+                  tscMsg = `<span class="text-emerald-400">✔ 0 errors! Trong block if, TS biết chắc data là string.</span>`;
+                  runMsg = v === 'str'
+                    ? `<span class="text-emerald-400">✔ Output: "HELLO"</span>`
+                    : `<span class="text-slate-400">✔ An toàn: Bỏ qua block if vì giá trị không phải string.</span>`;
+                }
+              }
+            }
+
+            const callLine = compileOk ? `data.${m}()` : `<span class="ts-error-underline">data.${m}()</span>`;
+            codeEl.innerHTML = guard
+              ? `<span class="tok-kw">let</span> <span class="tok-var">data</span>: <span class="tok-type">${t}</span> = ${valLiteral};\n<span class="tok-kw">if</span> (<span class="tok-kw">typeof</span> <span class="tok-var">data</span> === <span class="tok-str">"string"</span>) {\n  <span class="tok-var">console</span>.<span class="tok-fn">log</span>(${callLine});\n}`
+              : `<span class="tok-kw">let</span> <span class="tok-var">data</span>: <span class="tok-type">${t}</span> = ${valLiteral};\n<span class="tok-var">console</span>.<span class="tok-fn">log</span>(${callLine});`;
+
+            tscEl.innerHTML = tscMsg;
+            runEl.innerHTML = runMsg;
+          };
+
+          ['ch3Type', 'ch3Val', 'ch3Method', 'ch3Guard'].forEach(id => {
+            document.getElementById(id).onchange = update;
+          });
+          update();
+        },
+        takeaways: [
+          'Khai báo biến không có giá trị và không ghi kiểu → TS gán mặc định <code>any</code>.',
+          'Tránh dùng <code>any</code> trong production; hãy thay bằng <code>unknown</code> để giữ an toàn kiểu.'
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // CHƯƠNG 04
+      // -----------------------------------------------------------------------
+      {
+        num: '04',
+        title: 'Primitive Types & Array',
+        shortTitle: 'Primitive & Array',
+        subtitle: '5 kiểu dữ liệu nguyên thủy, cú pháp tên: kiểu, hai cách viết mảng và mảng lồng nhau.',
+        theory: `
+          <p class="leading-relaxed mb-4">
+            Để tránh biến bị rơi vào kiểu <code>any</code>, bạn khai báo kiểu rõ ràng bằng cú pháp <code>tênBiến: kiểu</code>. Năm kiểu nguyên thủy (Primitive) là nền móng của mọi chương trình TypeScript:
+          </p>
+          <div class="overflow-x-auto my-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800/80">
+                <tr><th class="px-4 py-2.5">Kiểu</th><th class="px-4 py-2.5">Mô tả</th><th class="px-4 py-2.5">Ví dụ</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono text-xs">
+                <tr><td class="px-4 py-2.5 text-ts-500 font-semibold">boolean</td><td class="px-4 py-2.5 font-sans">Đúng hoặc sai</td><td class="px-4 py-2.5">true, false</td></tr>
+                <tr><td class="px-4 py-2.5 text-ts-500 font-semibold">number</td><td class="px-4 py-2.5 font-sans">Số nguyên và số thực</td><td class="px-4 py-2.5">42, 3.14</td></tr>
+                <tr><td class="px-4 py-2.5 text-ts-500 font-semibold">string</td><td class="px-4 py-2.5 font-sans">Chuỗi ký tự</td><td class="px-4 py-2.5">"hello"</td></tr>
+                <tr><td class="px-4 py-2.5 text-ts-500 font-semibold">null</td><td class="px-4 py-2.5 font-sans">Giá trị rỗng có chủ ý</td><td class="px-4 py-2.5">null</td></tr>
+                <tr><td class="px-4 py-2.5 text-ts-500 font-semibold">undefined</td><td class="px-4 py-2.5 font-sans">Biến chưa được gán giá trị</td><td class="px-4 py-2.5">undefined</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="leading-relaxed mb-3">
+            <strong>Mảng (Array):</strong> Có hai cách viết hoàn toàn tương đương là <code>string[]</code> (gọn, phổ biến nhất) và <code>Array&lt;string&gt;</code> (dạng Generic). Với mảng nhiều chiều (Nested Array), cứ mỗi cấp lồng bạn thêm một cặp <code>[]</code>, ví dụ ma trận số: <code>number[][]</code>.
+          </p>
+        `,
+        labHtml: `
+          <div class="space-y-4">
             <div class="p-3 rounded-xl bg-[#1e1e1e] text-slate-200 font-mono text-xs border border-slate-700">
-              <span class="tok-kw">let</span> <span class="tok-var">items</span>: <span id="ch4TypeLabel" class="tok-type">string[]</span> = <span id="ch4ArrDisplay" class="tok-str">["Miu", "Cún"]</span>;
+              <span class="tok-kw">let</span> <span class="tok-var">petNames</span>: <span class="tok-type">string</span>[] = <span id="ch4ArrDisplay" class="tok-str">["Miu", "Cún"]</span>;
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <button data-push="str" data-val="Chíp" class="ch4PushBtn px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-ts-500 hover:text-white border border-slate-300 dark:border-slate-700 text-xs font-mono transition">.push("Chíp")</button>
-              <button data-push="num" data-val="42" class="ch4PushBtn px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-ts-500 hover:text-white border border-slate-300 dark:border-slate-700 text-xs font-mono transition">.push(42)</button>
-              <button data-push="bool" data-val="true" class="ch4PushBtn px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-ts-500 hover:text-white border border-slate-300 dark:border-slate-700 text-xs font-mono transition">.push(true)</button>
-              <button data-push="numArr" data-val="[3, 5]" class="ch4PushBtn px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-ts-500 hover:text-white border border-slate-300 dark:border-slate-700 text-xs font-mono transition">.push([3, 5])</button>
+              <button data-push="str" data-val="Chíp" class="ch4PushBtn px-3 py-1.5 rounded-lg bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-xs font-mono hover:bg-emerald-600/25">.push("Chíp")</button>
+              <button data-push="num" data-val="42" class="ch4PushBtn px-3 py-1.5 rounded-lg bg-rose-600/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 text-xs font-mono hover:bg-rose-600/25">.push(42)</button>
+              <button data-push="bool" data-val="true" class="ch4PushBtn px-3 py-1.5 rounded-lg bg-rose-600/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 text-xs font-mono hover:bg-rose-600/25">.push(true)</button>
+              <button id="ch4Reset" class="ml-auto px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-medium">Reset mảng</button>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -474,64 +635,294 @@
           </div>
         `,
         initLab: () => {
-          const initialData = {
-            'string[]': ['Miu', 'Cún'],
-            'number[]': [5, 4, 3],
-            'number[][]': [[1, 2], [0, 1]]
-          };
-          let currentType = 'string[]';
-          let arr = [...initialData[currentType]];
-
-          const typeSel = document.getElementById('ch4ArrType');
-          const typeLabel = document.getElementById('ch4TypeLabel');
+          let arr = ['Miu', 'Cún'];
           const arrDisplay = document.getElementById('ch4ArrDisplay');
           const tscEl = document.getElementById('ch4Tsc');
           const runEl = document.getElementById('ch4Run');
 
           const sync = () => {
             const str = JSON.stringify(arr);
-            typeLabel.textContent = currentType;
             arrDisplay.textContent = str;
             runEl.textContent = str;
           };
 
-          typeSel.onchange = () => {
-            currentType = typeSel.value;
-            arr = JSON.parse(JSON.stringify(initialData[currentType]));
-            tscEl.innerHTML = `<span class="text-slate-400">Đã đổi sang kiểu mảng ${currentType}.</span>`;
-            sync();
-          };
-
           document.querySelectorAll('.ch4PushBtn').forEach(btn => {
             btn.onclick = () => {
-              const pushType = btn.dataset.push;
-              const rawVal = btn.dataset.val;
-              const expectedMap = { 'string[]': 'str', 'number[]': 'num', 'number[][]': 'numArr' };
-              const typeNames = { str: 'string', num: 'number', bool: 'boolean', numArr: 'number[]' };
-              const expectedElem = currentType.slice(0, -2);
-
-              if (pushType === expectedMap[currentType]) {
-                const parsed = pushType === 'str' ? rawVal : pushType === 'num' ? Number(rawVal) : [3, 5];
-                arr.push(parsed);
-                tscEl.innerHTML = `<span class="text-emerald-400">✔ Hợp lệ! Giá trị thuộc kiểu ${expectedElem}.</span>`;
+              const type = btn.dataset.push;
+              const val = btn.dataset.val;
+              if (type === 'str') {
+                arr.push(val);
+                tscEl.innerHTML = `<span class="text-emerald-400">✔ Hợp lệ! "${val}" thuộc kiểu string.</span>`;
                 sync();
               } else {
-                tscEl.innerHTML = `<span class="text-rose-400">✖ TS2345: Argument of type '${typeNames[pushType]}' is not assignable to parameter of type '${expectedElem}'.</span>`;
+                const tName = type === 'num' ? 'number' : 'boolean';
+                tscEl.innerHTML = `<span class="text-rose-400">✖ TS2345: Argument of type '${tName}' is not assignable to parameter of type 'string'.</span>`;
               }
             };
           });
 
           document.getElementById('ch4Reset').onclick = () => {
-            arr = JSON.parse(JSON.stringify(initialData[currentType]));
+            arr = ['Miu', 'Cún'];
             tscEl.innerHTML = `<span class="text-slate-400">Đã reset mảng về trạng thái ban đầu.</span>`;
             sync();
           };
-          sync();
         },
-// ... existing code ... -->
+        takeaways: [
+          '5 kiểu primitive: <code>boolean</code>, <code>number</code>, <code>string</code>, <code>null</code>, <code>undefined</code>.',
+          'Mảng viết bằng <code>T[]</code> hoặc <code>Array&lt;T&gt;</code>; mảng lồng nhau thêm <code>[]</code> cho mỗi cấp.'
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // CHƯƠNG 05
+      // -----------------------------------------------------------------------
+      {
+        num: '05',
+        title: 'Setup môi trường TypeScript',
+        shortTitle: 'Setup môi trường',
+        subtitle: 'Cài đặt Node.js, typescript (tsc), ts-node và cấu hình file tsconfig.json.',
+        theory: `
+          <p class="leading-relaxed mb-4">
+            Nếu bạn chạy trực tiếp <code>node main.ts</code>, Node.js sẽ báo lỗi cú pháp vì nó không hiểu TypeScript. Khi dựng dự án TS thuần (không qua framework như NestJS, Vite hay Next.js), bạn cần cài <code>typescript</code> (chứa compiler <code>tsc</code>) và <code>ts-node</code> (chạy file <code>.ts</code> trực tiếp trong bộ nhớ khi dev).
+          </p>
+          <p class="leading-relaxed mb-4">
+            Cờ <code>--save-dev</code> (hoặc <code>-D</code>) đánh dấu hai gói này là <code>devDependencies</code> vì khi build ra JS chạy production thì không cần chúng nữa. File <code>tsconfig.json</code> quy định phiên bản JS đầu ra (<code>target: "ES6"</code>) và các API môi trường có sẵn (<code>lib: ["ES6", "DOM"]</code>).
+          </p>
+          ${callout('expand', 'MỞ RỘNG', 'Trong dự án thực tế, luôn bật <code>"strict": true</code> trong <code>tsconfig.json</code> để kích hoạt kiểm tra chặt nhất (cấm <code>any</code> ngầm định và bắt buộc xử lý <code>null</code>/<code>undefined</code>).')}
+        `,
+        labHtml: `
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-2">
+              <button data-step="1" class="ch5Btn px-3 py-1.5 rounded-lg bg-ts-500 text-white text-xs font-mono">1. node -v</button>
+              <button data-step="2" class="ch5Btn px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-mono">2. npm init -y</button>
+              <button data-step="3" class="ch5Btn px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-mono">3. npm i -D typescript ts-node</button>
+              <button data-step="4" class="ch5Btn px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-mono">4. npx ts-node main.ts</button>
+              <button id="ch5Reset" class="ml-auto px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs">Reset</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="md:col-span-2 p-4 rounded-xl bg-[#111827] border border-slate-700 font-mono text-xs text-slate-200 min-h-[160px] overflow-x-auto" id="ch5Term">
+                <div class="text-slate-400"># Bấm từng lệnh từ 1 → 4 ở trên để xem mô phỏng Terminal...</div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-xs">
+                <div class="font-bold text-slate-500 mb-2">📁 Cấu trúc thư mục</div>
+                <ul id="ch5Files" class="space-y-1 text-slate-700 dark:text-slate-300">
+                  <li>my-ts-app/</li>
+                  <li class="pl-3 text-slate-400">(trống)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `,
+        initLab: () => {
+          const term = document.getElementById('ch5Term');
+          const filesEl = document.getElementById('ch5Files');
+          const files = new Set();
+
+          const renderFiles = () => {
+            if (files.size === 0) {
+              filesEl.innerHTML = `<li>my-ts-app/</li><li class="pl-3 text-slate-400">(trống)</li>`;
+              return;
+            }
+            filesEl.innerHTML = `<li>my-ts-app/</li>` + [...files].map(f => `<li class="pl-3 text-ts-500">├── ${f}</li>`).join('');
+          };
+
+          const outputs = {
+            1: `<div class="text-emerald-400">$ node -v</div><div>v20.11.0 <span class="text-slate-400"># Node.js đã sẵn sàng</span></div>`,
+            2: `<div class="text-emerald-400">$ npm init -y</div><div>Wrote to my-ts-app/package.json ✔</div>`,
+            3: `<div class="text-emerald-400">$ npm install -D typescript ts-node</div><div>added 22 packages in 2s ✔<br/><span class="text-slate-400"># Đã tạo tsconfig.json với target: ES6</span></div>`,
+            4: `<div class="text-emerald-400">$ npx ts-node main.ts</div><div class="text-sky-300">Hello from TypeScript! 🚀</div>`
+          };
+
+          document.querySelectorAll('.ch5Btn').forEach(btn => {
+            btn.onclick = () => {
+              const s = btn.dataset.step;
+              term.innerHTML += `<div class="mt-2">${outputs[s]}</div>`;
+              if (s === '2') files.add('package.json');
+              if (s === '3') { files.add('node_modules/'); files.add('tsconfig.json'); }
+              if (s === '4') files.add('main.ts');
+              renderFiles();
+            };
+          });
+
+          document.getElementById('ch5Reset').onclick = () => {
+            files.clear();
+            term.innerHTML = `<div class="text-slate-400"># Terminal đã được làm sạch...</div>`;
+            renderFiles();
+          };
+        },
+        takeaways: [
+          'Dùng <code>tsc</code> để compile và <code>ts-node</code> để chạy trực tiếp file <code>.ts</code> khi dev.',
+          'Thêm script <code>"dev": "ts-node main.ts"</code> vào <code>package.json</code> để chạy nhanh bằng <code>npm run dev</code>.'
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // CHƯƠNG 06
+      // -----------------------------------------------------------------------
+      {
+        num: '06',
+        title: 'Function, void & Rest Parameters',
+        shortTitle: 'Function & Rest Params',
+        subtitle: 'Khai báo kiểu tham số, kiểu trả về, void, tham số tùy chọn (?) và Rest Parameters.',
+        theory: `
+          <p class="leading-relaxed mb-4">
+            Function là nơi TypeScript tỏa sáng nhất: nhìn vào chữ ký hàm là biết ngay cần truyền gì và nhận về gì.
+          </p>
+          <ul class="list-disc pl-5 space-y-2 text-sm mb-4">
+            <li><strong><code>void</code>:</strong> Kiểu trả về của hàm không <code>return</code> giá trị nào (như hàm ghi log, xử lý sự kiện).</li>
+            <li><strong>Tham số tùy chọn (<code>?</code>):</strong> Thêm dấu <code>?</code> sau tên tham số (ví dụ <code>title?: string</code>). Bên trong hàm, kiểu của nó là <code>string | undefined</code>.</li>
+            <li><strong>Rest Parameters (<code>...members: string[]</code>):</strong> Gom toàn bộ các tham số dư vào một mảng duy nhất.</li>
+          </ul>
+          ${callout('trap', 'BẪY THƯỜNG GẶP', 'Tham số tùy chọn (<code>?</code>) <strong>luôn phải đứng sau</strong> tham số bắt buộc. Nếu đặt <code>(title?: string, name: string)</code>, TypeScript sẽ báo lỗi ngay lập tức.')}
+        `,
+        labHtml: `
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Greet Playground -->
+              <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 space-y-3">
+                <div class="font-bold text-xs text-ts-500">1. Hàm greet(name: string, title?: string)</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="ch6Name" type="text" value="An" placeholder="name" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs" />
+                  <input id="ch6Title" type="text" value="Thầy" placeholder="title (để trống được)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs" />
+                </div>
+                <label class="inline-flex items-center gap-2 text-xs cursor-pointer">
+                  <input id="ch6BadOrder" type="checkbox" class="rounded" />
+                  <span class="text-rose-500 font-medium">Thử đảo sai thứ tự: (title?: string, name: string)</span>
+                </label>
+                <div id="ch6GreetOut" class="p-2.5 rounded-lg bg-slate-900 text-emerald-300 font-mono text-xs"></div>
+              </div>
+
+              <!-- Rest Params Playground -->
+              <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 space-y-3">
+                <div class="font-bold text-xs text-ts-500">2. Rest: gatherFriends(group, ...members: string[])</div>
+                <div class="flex gap-2">
+                  <input id="ch6NewMember" type="text" placeholder="Thêm tên thành viên..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs" />
+                  <button id="ch6AddMember" class="px-3 py-1.5 rounded-lg bg-ts-500 text-white text-xs font-semibold">+ Thêm</button>
+                </div>
+                <div id="ch6RestOut" class="p-2.5 rounded-lg bg-slate-900 text-sky-300 font-mono text-xs leading-relaxed"></div>
+              </div>
+            </div>
+          </div>
+        `,
+        initLab: () => {
+          const members = ['An', 'Bình', 'Chi'];
+          const updateGreet = () => {
+            const name = document.getElementById('ch6Name').value.trim() || 'An';
+            const title = document.getElementById('ch6Title').value.trim();
+            const badOrder = document.getElementById('ch6BadOrder').checked;
+            const out = document.getElementById('ch6GreetOut');
+            if (badOrder) {
+              out.innerHTML = `<span class="text-rose-400">✖ TS1016: A required parameter cannot follow an optional parameter.</span>`;
+            } else {
+              const res = title ? `Xin chào ${title} ${name}` : `Xin chào ${name}`;
+              out.innerHTML = `<span class="text-emerald-400">✔ tsc: OK</span><br/>Return: "${res}"`;
+            }
+          };
+
+          const updateRest = () => {
+            const out = document.getElementById('ch6RestOut');
+            out.innerHTML = `members = ${JSON.stringify(members)}<br/>Nhóm Đi biển: ${members.join(', ')}`;
+          };
+
+          ['ch6Name', 'ch6Title', 'ch6BadOrder'].forEach(id => {
+            document.getElementById(id).oninput = updateGreet;
+            document.getElementById(id).onchange = updateGreet;
+          });
+
+          document.getElementById('ch6AddMember').onclick = () => {
+            const inp = document.getElementById('ch6NewMember');
+            if (inp.value.trim()) {
+              members.push(inp.value.trim());
+              inp.value = '';
+              updateRest();
+            }
+          };
+
+          updateGreet();
+          updateRest();
+        },
+        takeaways: [
+          'Luôn khai báo kiểu cho tham số hàm để tránh bị ngầm định thành <code>any</code>.',
+          'Tham số tùy chọn dùng <code>?</code> và phải đặt sau tham số bắt buộc; Rest Parameters luôn có kiểu mảng <code>T[]</code>.'
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // CHƯƠNG 07
+      // -----------------------------------------------------------------------
+      {
+        num: '07',
+        title: 'Type Aliases & Import type',
+        shortTitle: 'Type Aliases & Import type',
+        subtitle: 'Đặt biệt danh gọn gàng bằng type, Function Signature và tối ưu bundle với import type.',
+        theory: `
+          <p class="leading-relaxed mb-4">
+            Thay vì lặp đi lặp lại các object type dài dòng ở nhiều hàm, từ khóa <code>type</code> giúp bạn đặt một "biệt danh" (theo quy ước <code>PascalCase</code>) và tái sử dụng khắp nơi. Bạn cũng có thể đặt alias cho chữ ký hàm (<strong>Function Signature</strong>): <code>type SupportFn = (c: Customer) => UserResponse</code>.
+          </p>
+          ${callout('trap', 'BẪY THƯỜNG GẶP', 'Mọi <code>type</code> alias đều <strong>biến mất hoàn toàn sau khi compile sang JavaScript</strong>. Do đó bạn không thể dùng <code>typeof</code> hay <code>instanceof</code> để kiểm tra một type alias ở runtime.')}
+          ${callout('note', 'TỐI ƯU BUNDLE', 'Khi chỉ import type từ file khác, hãy dùng <code>import type { Customer } from "./main"</code> để compiler chắc chắn loại bỏ khỏi file JS đầu ra, giúp bundle nhẹ hơn.')}
+        `,
+        labHtml: `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold">Soi code trước và sau khi <code>tsc</code> biên dịch (Type Stripping):</span>
+              <button id="ch7CompileBtn" class="px-4 py-1.5 rounded-lg bg-ts-500 hover:bg-ts-600 text-white text-xs font-semibold">⚡ Compile TS → JS</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <div class="text-xs font-mono text-slate-500 mb-1">user.ts (Code TypeScript)</div>
+                <pre class="p-4 rounded-xl bg-[#1e1e1e] text-slate-200 font-mono text-xs leading-relaxed border border-slate-700 overflow-x-auto"><span class="tok-kw">import type</span> { <span class="tok-type">Customer</span> } <span class="tok-kw">from</span> <span class="tok-str">"./types"</span>;
+
+<span class="tok-kw">type</span> <span class="tok-type">UserResponse</span> = {
+  <span class="tok-var">success</span>: <span class="tok-type">boolean</span>;
+  <span class="tok-var">message</span>: <span class="tok-type">string</span>;
+};
+
+<span class="tok-kw">function</span> <span class="tok-fn">greet</span>(<span class="tok-var">c</span>: <span class="tok-type">Customer</span>): <span class="tok-type">UserResponse</span> {
+  <span class="tok-kw">return</span> { <span class="tok-var">success</span>: <span class="tok-kw">true</span>, <span class="tok-var">message</span>: <span class="tok-str">\`Hi \${c.name}\`</span> };
+}</pre>
+              </div>
+              <div>
+                <div class="text-xs font-mono text-slate-500 mb-1">user.js (Kết quả sau Compile)</div>
+                <pre id="ch7JsOut" class="p-4 rounded-xl bg-[#1e1e1e] text-slate-400 font-mono text-xs leading-relaxed border border-slate-700 min-h-[168px] overflow-x-auto">// Bấm nút "Compile TS → JS" để xem điều kỳ diệu...</pre>
+              </div>
+            </div>
+          </div>
+        `,
+        initLab: () => {
+          document.getElementById('ch7CompileBtn').onclick = () => {
+            document.getElementById('ch7JsOut').innerHTML = `<span class="tok-cmt">// Toàn bộ import type và type UserResponse đã biến mất sạch!</span>\n<span class="tok-cmt">// Bundle gọn nhẹ tối đa, chỉ còn JS thuần:</span>\n\n<span class="tok-kw">function</span> <span class="tok-fn">greet</span>(<span class="tok-var">c</span>) {\n  <span class="tok-kw">return</span> { <span class="tok-var">success</span>: <span class="tok-kw">true</span>, <span class="tok-var">message</span>: <span class="tok-str">\`Hi \${c.name}\`</span> };\n}`;
+          };
+        },
+        takeaways: [
+          '<code>type</code> đặt biệt danh cho object hoặc function signature, giúp tái sử dụng code.',
+          'Type alias chỉ tồn tại lúc compile và biến mất ở runtime; luôn ưu tiên <code>import type</code>.'
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // CHƯƠNG 08
+      // -----------------------------------------------------------------------
+      {
+        num: '08',
+        title: 'Union & Literal Types',
+        shortTitle: 'Union & Literal Types',
+        subtitle: 'Toán tử | (hoặc), kỹ thuật Type Narrowing với typeof và Literal Types giới hạn giá trị.',
+        theory: `
+          <p class="leading-relaxed mb-4">
+            <strong>Union Type (<code>|</code>)</strong> cho phép một biến thuộc nhiều kiểu khác nhau, ví dụ <code>type UserId = number | string</code>. Khi thao tác trên biến Union, bạn phải dùng <strong>Type Narrowing</strong> (như <code>if (typeof id === "string")</code>) để thu hẹp kiểu cho từng nhánh. Với mảng chứa nhiều kiểu, nhớ bọc ngoặc tròn: <code>(string | number)[]</code>.
+          </p>
+          <p class="leading-relaxed mb-4">
+            <strong>Literal Type</strong> thay thế <code>string</code> chung chung bằng một tập giá trị cố định, ví dụ <code>type Theme = "dark" | "light"</code> hoặc <code>type HttpMethod = "GET" | "POST"</code>. IDE sẽ tự gợi ý (autocomplete) và chặn ngay lỗi gõ sai chính tả.
+          </p>
+        `,
+        labHtml: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Narrowing -->
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 space-y-3">
               <div class="font-bold text-xs text-ts-500">1. Type Narrowing: getTicketInfo(id: string | number)</div>
               <div class="flex gap-2">
-                <button id="ch8Str" class="px-3 py-1.5 rounded-lg bg-ts-500 text-white text-xs font-mono">Truyền "vn-102"</button>
+                <button id="ch8Str" class="px-3 py-1.5 rounded-lg bg-ts-500 text-white text-xs font-mono">Truyền "abc-123"</button>
                 <button id="ch8Num" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-mono">Truyền 99.5</button>
               </div>
               <pre id="ch8NarrowCode" class="p-3 rounded-lg bg-[#1e1e1e] text-slate-200 font-mono text-xs leading-relaxed overflow-x-auto"></pre>
@@ -558,6 +949,360 @@
             const ifClass = isStr ? 'branch-active' : '';
             const elseClass = !isStr ? 'branch-active' : '';
             code.innerHTML = `<span class="tok-kw">if</span> (<span class="tok-kw">typeof</span> id === <span class="tok-str">"string"</span>) {\n<span class="${ifClass}">  <span class="tok-kw">return</span> id.<span class="tok-fn">toUpperCase</span>(); <span class="tok-cmt">// id: string</span></span>\n} <span class="tok-kw">else</span> {\n<span class="${elseClass}">  <span class="tok-kw">return</span> id.<span class="tok-fn">toFixed</span>(<span class="tok-num">0</span>); <span class="tok-cmt">// id: number</span></span>\n}`;
-            out.textContent = isStr ? 'Output: "VN-102" (Nhánh string)' : 'Output: "100" (Nhánh number)';
+            out.textContent = isStr ? 'Output: "ABC-123" (Nhánh string)' : 'Output: "100" (Nhánh number)';
           };
-// ... existing code ... -->
+
+          document.getElementById('ch8Str').onclick = () => runNarrow(true);
+          document.getElementById('ch8Num').onclick = () => runNarrow(false);
+          runNarrow(true);
+
+          const litOut = document.getElementById('ch8LiteralOut');
+          const checkTheme = (val) => {
+            if (val === 'dark' || val === 'light') {
+              litOut.innerHTML = `<span class="text-emerald-400">✔ tsc: 0 errors!</span><br/><span class="text-slate-300">const theme: "dark" | "light" = "${val}";</span>`;
+            } else {
+              litOut.innerHTML = `<span class="text-rose-400">✖ TS2322: Type '"${val}"' is not assignable to type '"dark" | "light"'.</span>`;
+            }
+          };
+          document.querySelectorAll('.ch8ThemeBtn').forEach(b => {
+            b.onclick = () => checkTheme(b.dataset.theme);
+          });
+          checkTheme('dark');
+        },
+        takeaways: [
+          'Union (<code>|</code>) = hoặc kiểu này, hoặc kiểu kia; dùng <code>typeof</code> để Type Narrowing.',
+          'Literal Type khóa chặt tập giá trị hợp lệ (status, payment method, HTTP verb, theme).'
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // CHƯƠNG 09
+      // -----------------------------------------------------------------------
+      {
+        num: '09',
+        title: 'Intersection & Never',
+        shortTitle: 'Intersection & Never',
+        subtitle: 'Gộp type theo pattern Lego (&) và vũ khí bắt lỗi bỏ sót nhánh với kiểu never.',
+        theory: `
+          <p class="leading-relaxed mb-4">
+            <strong>Intersection Type (<code>&amp;</code>)</strong> mang nghĩa "đồng thời cả hai" — biến phải có đầy đủ thuộc tính của tất cả các type được gộp. Thay vì viết một type khổng lồ, bạn áp dụng <strong>Pattern Unit Type</strong>: chia thành các mảnh Lego nhỏ (<code>Person</code>, <code>AdminRights</code>) rồi ghép lại bằng <code>&amp;</code>.
+          </p>
+          <p class="leading-relaxed mb-4">
+            <strong>Kiểu <code>never</code></strong> đại diện cho "không bao giờ có giá trị hợp lệ". Khi đặt <code>const check: never = status</code> trong nhánh <code>else</code> cuối cùng (kỹ thuật <strong>Exhaustiveness Check</strong>), nếu sau này bạn thêm một giá trị mới vào Union mà quên xử lý, TS sẽ lập tức báo lỗi compile!
+          </p>
+        `,
+        labHtml: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Lego Intersection -->
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 space-y-3">
+              <div class="font-bold text-xs text-ts-500">1. Xưởng lắp ghép Lego (Intersection &)</div>
+              <div class="flex flex-wrap gap-3 text-xs">
+                <label class="inline-flex items-center gap-1.5"><input type="checkbox" checked disabled /> <code>Person</code></label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="ch9Admin" type="checkbox" checked /> <code>AdminRights</code></label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="ch9Member" type="checkbox" /> <code>MemberRights</code></label>
+              </div>
+              <pre id="ch9LegoOut" class="p-3 rounded-lg bg-[#1e1e1e] text-slate-200 font-mono text-xs leading-relaxed"></pre>
+            </div>
+
+            <!-- Exhaustiveness Check -->
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 space-y-3">
+              <div class="font-bold text-xs text-ts-500">2. Exhaustiveness Check với never</div>
+              <div class="flex flex-wrap gap-2">
+                <button id="ch9AddCanceled" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-semibold">+ Thêm "canceled" vào Union</button>
+                <button id="ch9FixCanceled" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-xs font-semibold hidden">+ Bổ sung nhánh xử lý</button>
+                <button id="ch9ResetNever" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs">Reset</button>
+              </div>
+              <pre id="ch9NeverOut" class="p-3 rounded-lg bg-slate-900 text-slate-200 font-mono text-xs leading-relaxed"></pre>
+            </div>
+          </div>
+        `,
+        initLab: () => {
+          const updateLego = () => {
+            const admin = document.getElementById('ch9Admin').checked;
+            const member = document.getElementById('ch9Member').checked;
+            const parts = ['Person'];
+            const fields = ['  name: string;', '  email: string;'];
+            if (admin) { parts.push('AdminRights'); fields.push('  permissions: string[];'); }
+            if (member) { parts.push('MemberRights'); fields.push('  points: number;'); }
+            document.getElementById('ch9LegoOut').innerHTML = `<span class="tok-kw">type</span> <span class="tok-type">CustomUser</span> = ${parts.join(' & ')};\n<span class="tok-cmt">// Object bắt buộc có đủ các field:</span>\n{\n${fields.join('\n')}\n}`;
+          };
+          document.getElementById('ch9Admin').onchange = updateLego;
+          document.getElementById('ch9Member').onchange = updateLego;
+          updateLego();
+
+          let state = 'initial'; // initial | missing | fixed
+          const addBtn = document.getElementById('ch9AddCanceled');
+          const fixBtn = document.getElementById('ch9FixCanceled');
+          const neverOut = document.getElementById('ch9NeverOut');
+
+          const renderNever = () => {
+            if (state === 'initial') {
+              fixBtn.classList.add('hidden');
+              neverOut.innerHTML = `<span class="text-slate-400">OrderStatus = "pending" | "shipped" | "delivered"</span>\n<span class="text-emerald-400">✔ const check: never = status;</span>\n<span class="text-slate-400">// Đã xử lý đủ 3 nhánh → 0 errors!</span>`;
+            } else if (state === 'missing') {
+              fixBtn.classList.remove('hidden');
+              neverOut.innerHTML = `<span class="text-amber-300">OrderStatus = ... | "canceled"</span>\n<span class="ts-error-underline text-rose-400">const check: never = status;</span>\n<span class="text-rose-400">✖ TS2322: Type '"canceled"' is not assignable to type 'never'!</span>`;
+            } else {
+              fixBtn.classList.add('hidden');
+              neverOut.innerHTML = `<span class="text-emerald-400">✔ Đã bổ sung nhánh else if (status === "canceled")</span>\n<span class="text-emerald-400">✔ const check: never = status; → 0 errors!</span>`;
+            }
+          };
+
+          addBtn.onclick = () => { state = 'missing'; renderNever(); };
+          fixBtn.onclick = () => { state = 'fixed'; renderNever(); };
+          document.getElementById('ch9ResetNever').onclick = () => { state = 'initial'; renderNever(); };
+          renderNever();
+        },
+        takeaways: [
+          'Intersection (<code>&amp;</code>) gộp nhiều unit type nhỏ thành type lớn linh hoạt.',
+          '<code>const check: never = status</code> trong nhánh <code>else</code> ép compiler cảnh báo ngay khi bạn bỏ sót trường hợp.'
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // CHƯƠNG 10
+      // -----------------------------------------------------------------------
+      {
+        num: '10',
+        title: 'Interface & Generics',
+        shortTitle: 'Interface & Generics',
+        subtitle: 'So sánh Interface vs Type Alias và làm chủ Generics <T, U> để đọc hiểu mọi codebase.',
+        theory: `
+          <p class="leading-relaxed mb-4">
+            <code>interface</code> và <code>type</code> giống nhau 99% khi định nghĩa object, nhưng có 3 điểm khác biệt cốt lõi:
+          </p>
+          <div class="overflow-x-auto my-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800/80">
+                <tr><th class="px-4 py-2.5">Tiêu chí</th><th class="px-4 py-2.5">interface</th><th class="px-4 py-2.5">type (Type Alias)</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+                <tr><td class="px-4 py-2.5 font-semibold">Phạm vi</td><td class="px-4 py-2.5">Chỉ dùng cho Object</td><td class="px-4 py-2.5">Mọi kiểu (primitive, union, array, object)</td></tr>
+                <tr><td class="px-4 py-2.5 font-semibold">Kế thừa</td><td class="px-4 py-2.5">Từ khóa <code>extends</code></td><td class="px-4 py-2.5">Toán tử <code>&amp;</code></td></tr>
+                <tr><td class="px-4 py-2.5 font-semibold">Khai báo trùng tên</td><td class="px-4 py-2.5">Tự động gộp (Declaration Merging)</td><td class="px-4 py-2.5">Báo lỗi ngay (an toàn hơn)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="leading-relaxed mb-3">
+            <strong>Generics (<code>&lt;T, U&gt;</code>)</strong> đóng vai trò như "tham số cho kiểu dữ liệu". Thay vì dùng <code>any</code> hay viết lặp nhiều interface, bạn để ngỏ kiểu <code>T</code> và chỉ định cụ thể lúc sử dụng (ví dụ <code>IPost&lt;string, number&gt;</code>).
+          </p>
+        `,
+        labHtml: `
+          <div class="space-y-4">
+            <!-- Generics Visualizer -->
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 space-y-3">
+              <div class="font-bold text-xs text-ts-500">1. Trình trực quan hóa Generics: IPost&lt;T, U&gt;</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium mb-1">Chọn kiểu cho <code>T</code> (extra: T[])</label>
+                  <select id="ch10T" class="w-full px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
+                    <option value="string">string</option>
+                    <option value="number">number</option>
+                    <option value="IAuthor">IAuthor ({ userId, username })</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium mb-1">Chọn kiểu cho <code>U</code> (meta: U)</label>
+                  <select id="ch10U" class="w-full px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
+                    <option value="number">number</option>
+                    <option value="boolean">boolean</option>
+                    <option value="{ views: number }">{ views: number }</option>
+                  </select>
+                </div>
+              </div>
+              <pre id="ch10GenOut" class="p-4 rounded-xl bg-[#1e1e1e] text-slate-200 font-mono text-xs leading-relaxed overflow-x-auto"></pre>
+            </div>
+
+            <!-- Declaration Merging Toggle -->
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-xs text-ts-500">2. So sánh khai báo trùng tên (Declaration Merging)</span>
+                <div class="flex gap-1.5">
+                  <button id="ch10UseInterface" class="px-2.5 py-1 rounded bg-ts-500 text-white text-xs font-mono">interface IUser</button>
+                  <button id="ch10UseType" class="px-2.5 py-1 rounded bg-slate-200 dark:bg-slate-800 text-xs font-mono">type User</button>
+                </div>
+              </div>
+              <div id="ch10MergeOut" class="p-3 rounded-lg bg-slate-900 font-mono text-xs leading-relaxed"></div>
+            </div>
+          </div>
+        `,
+        initLab: () => {
+          const updateGen = () => {
+            const T = document.getElementById('ch10T').value;
+            const U = document.getElementById('ch10U').value;
+            const extraSample = T === 'string' ? '["ts", "nestjs"]' : T === 'number' ? '[10, 20]' : '[{ userId: 1, username: "Alice" }]';
+            const metaSample = U === 'number' ? '2026' : U === 'boolean' ? 'true' : '{ views: 1500 }';
+
+            document.getElementById('ch10GenOut').innerHTML = `<span class="tok-cmt">// Cấu trúc IPost&lt;${T}, ${U}&gt; sau khi đổ khuôn:</span>
+<span class="tok-kw">const</span> <span class="tok-var">post</span>: <span class="tok-type">IPost</span>&lt;<span class="tok-type">${T}</span>, <span class="tok-type">${U}</span>&gt; = {
+  <span class="tok-var">id</span>: <span class="tok-num">1</span>,
+  <span class="tok-var">title</span>: <span class="tok-str">"Học Generics"</span>,
+  <span class="tok-var">extra</span>: ${extraSample}, <span class="tok-cmt">// Bắt buộc kiểu ${T}[]</span>
+  <span class="tok-var">meta</span>: ${metaSample}  <span class="tok-cmt">// Bắt buộc kiểu ${U}</span>
+};`;
+          };
+          document.getElementById('ch10T').onchange = updateGen;
+          document.getElementById('ch10U').onchange = updateGen;
+          updateGen();
+
+          const mergeOut = document.getElementById('ch10MergeOut');
+          const btnInt = document.getElementById('ch10UseInterface');
+          const btnTyp = document.getElementById('ch10UseType');
+
+          const showMerge = (isInt) => {
+            if (isInt) {
+              btnInt.className = 'px-2.5 py-1 rounded bg-ts-500 text-white text-xs font-mono';
+              btnTyp.className = 'px-2.5 py-1 rounded bg-slate-200 dark:bg-slate-800 text-xs font-mono';
+              mergeOut.innerHTML = `<span class="text-emerald-400">✔ interface IUser (Declaration Merging):</span><br/><span class="text-slate-300">Khai báo 2 lần cùng tên IUser → TS tự động gộp lại có đủ cả 4 field (username, email, name, age).</span>`;
+            } else {
+              btnTyp.className = 'px-2.5 py-1 rounded bg-rose-600 text-white text-xs font-mono';
+              btnInt.className = 'px-2.5 py-1 rounded bg-slate-200 dark:bg-slate-800 text-xs font-mono';
+              mergeOut.innerHTML = `<span class="text-rose-400">✖ TS2300: Duplicate identifier 'User'.</span><br/><span class="text-slate-300">Type alias cấm khai báo trùng tên → an toàn hơn, tránh gộp nhầm do bug.</span>`;
+            }
+          };
+          btnInt.onclick = () => showMerge(true);
+          btnTyp.onclick = () => showMerge(false);
+          showMerge(true);
+        },
+        takeaways: [
+          'Dùng <code>interface</code> cho OOP/thư viện; dùng <code>type</code> cho 99% dự án web cần Union/Literal.',
+          'Generics <code>&lt;T, U&gt;</code> là chìa khóa để đọc hiểu React (<code>useState&lt;T&gt;</code>) và NestJS.'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // RENDER UI & NAVIGATION
+    // =========================================================================
+    function updateProgressUI() {
+      const count = completedChapters.size;
+      document.getElementById('progressText').textContent = `${count}/10 chương`;
+      document.getElementById('progressBar').style.width = `${(count / chapters.length) * 100}%`;
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById('chapterNav');
+      nav.innerHTML = chapters.map((ch, idx) => {
+        const isActive = idx === currentChapterIndex;
+        const isDone = completedChapters.has(idx);
+        return `
+          <button onclick="selectChapter(${idx})" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs transition ${
+            isActive
+              ? 'bg-ts-500 text-white font-semibold shadow-sm'
+              : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+          }">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="font-mono text-[11px] opacity-75">${ch.num}</span>
+              <span class="truncate">${ch.shortTitle}</span>
+            </div>
+            ${isDone ? `<span class="shrink-0 text-xs ${isActive ? 'text-white' : 'text-emerald-500'}">✔</span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectChapter(idx) {
+      currentChapterIndex = idx;
+      const ch = chapters[idx];
+      const isDone = completedChapters.has(idx);
+
+      document.getElementById('chapterContent').innerHTML = `
+        <!-- Chapter Header -->
+        <div class="mb-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-ts-500/15 text-ts-500 font-mono text-xs font-bold">CHƯƠNG ${ch.num} / 10</span>
+            <button id="toggleDoneBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition ${
+              isDone
+                ? 'bg-emerald-500/15 border-emerald-500 text-emerald-600 dark:text-emerald-400'
+                : 'border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
+            }">
+              ${isDone ? '✔ Đã học xong chương này' : '○ Đánh dấu đã học xong'}
+            </button>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">${ch.title}</h2>
+          <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">${ch.subtitle}</p>
+        </div>
+
+        <!-- Section 1: Lý thuyết -->
+        <section class="mb-8">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">1. Lý thuyết trọng tâm</h3>
+          <div class="text-slate-700 dark:text-slate-300 text-sm sm:text-base">
+            ${ch.theory}
+          </div>
+        </section>
+
+        <!-- Section 2: Interactive Lab -->
+        <section class="mb-8 p-5 rounded-2xl border border-ts-500/30 bg-ts-50/40 dark:bg-slate-900/60 shadow-sm">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-2.5 h-2.5 rounded-full bg-ts-500 animate-pulse"></span>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-ts-600 dark:text-ts-400">2. Phòng Lab Tương Tác (Chạy thử trực tiếp)</h3>
+          </div>
+          ${ch.labHtml}
+        </section>
+
+        <!-- Section 3: Key Takeaways -->
+        <section class="p-5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">3. Tóm tắt nhanh (Key Takeaways)</h3>
+          <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+            ${ch.takeaways.map(t => `<li class="flex items-start gap-2"><span class="text-ts-500 font-bold">→</span><span>${t}</span></li>`).join('')}
+          </ul>
+        </section>
+      `;
+
+      // Gắn sự kiện đánh dấu hoàn thành
+      document.getElementById('toggleDoneBtn').onclick = () => {
+        if (completedChapters.has(idx)) completedChapters.delete(idx);
+        else completedChapters.add(idx);
+        saveProgress();
+        selectChapter(idx);
+      };
+
+      // Khởi chạy logic Lab của chương hiện tại
+      if (typeof ch.initLab === 'function') ch.initLab();
+
+      // Cập nhật nút Prev / Next
+      document.getElementById('prevBtn').disabled = idx === 0;
+      document.getElementById('nextBtn').disabled = idx === chapters.length - 1;
+
+      renderSidebar();
+      closeMobileSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // THEME TOGGLE & MOBILE DRAWER
+    // =========================================================================
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+    document.getElementById('themeToggleDesktop').onclick = toggleTheme;
+    document.getElementById('themeToggleMobile').onclick = toggleTheme;
+
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    function openMobileSidebar() {
+      sidebar.classList.remove('-translate-x-full');
+      overlay.classList.remove('hidden');
+    }
+    function closeMobileSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+    }
+    document.getElementById('mobileMenuBtn').onclick = openMobileSidebar;
+    overlay.onclick = closeMobileSidebar;
+
+    document.getElementById('prevBtn').onclick = () => {
+      if (currentChapterIndex > 0) selectChapter(currentChapterIndex - 1);
+    };
+    document.getElementById('nextBtn').onclick = () => {
+      if (currentChapterIndex < chapters.length - 1) selectChapter(currentChapterIndex + 1);
+    };
+
+    // Khởi tạo ứng dụng
+    window.onload = () => {
+      updateProgressUI();
+      selectChapter(0);
+    };
+  </script>
+</body>
+</html>
