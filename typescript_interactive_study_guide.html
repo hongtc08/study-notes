@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeScript Interactive Study Guide — Ghi chú TypeScript Tương Tác</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ts: {
+              50: '#eef6fc',
+              100: '#d6e9f8',
+              500: '#3178C6',
+              600: '#235a97',
+              700: '#1a4575',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar cho giao diện IDE mượt mà */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+
+    /* Syntax Highlighting (VS Code Dark+ inspired) */
+    .tok-kw { color: #c586c0; }       /* keyword: let, const, type, interface, if, else, return, function, import */
+    .tok-type { color: #4ec9b0; }     /* type: string, number, boolean, void, never, any, unknown, Customer */
+    .tok-str { color: #ce9178; }      /* string */
+    .tok-num { color: #b5cea8; }      /* number */
+    .tok-fn { color: #dcdcaa; }       /* function name */
+    .tok-var { color: #9cdcfe; }      /* variable / property */
+    .tok-cmt { color: #6a9955; font-style: italic; } /* comment */
+    .tok-op { color: #d4d4d4; }       /* operator */
+
+    /* Đường gạch đỏ lượn sóng chuẩn VS Code */
+    .ts-error-underline {
+      text-decoration: underline wavy #ef4444;
+      text-underline-offset: 3px;
+      background-color: rgba(239, 68, 68, 0.15);
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    /* Highlight nhánh đang chạy */
+    .branch-active {
+      background-color: rgba(49, 120, 198, 0.22);
+      border-left: 3px solid #3178C6;
+      display: block;
+      margin: 0 -1rem;
+      padding: 2px 1rem 2px calc(1rem - 3px);
+    }
+
+    /* Hover Inspector Tooltip */
+    .hover-token {
+      position: relative;
+      cursor: help;
+      border-bottom: 1px dashed #38bdf8;
+      padding-bottom: 1px;
+    }
+    .hover-token:hover .hover-tip,
+    .hover-token:focus .hover-tip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .hover-tip {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: all 0.15s ease;
+      position: absolute;
+      bottom: 130%;
+      left: 0;
+      z-index: 30;
+      white-space: nowrap;
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #3178C6;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-ts-500 selection:text-white">
+
+  <!-- Mobile Topbar -->
+  <header class="lg:hidden sticky top-0 z-40 flex items-center justify-between px-4 py-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="flex items-center gap-2.5">
+      <button id="mobileMenuBtn" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200" aria-label="Mở menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-ts-500 text-white font-bold text-xs tracking-tight">TS</span>
+        <span class="font-bold text-sm">TypeScript Study Guide</span>
+      </div>
+    </div>
+    <button id="themeToggleMobile" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium">
+      Đổi giao diện
+    </button>
+  </header>
+
+  <!-- Mobile Drawer Overlay -->
+  <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 shrink-0 flex flex-col bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out">
+      <!-- Brand Header -->
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-ts-500 flex items-center justify-center text-white font-extrabold text-sm shadow-md shadow-ts-500/30">TS</div>
+            <div>
+              <h1 class="font-bold text-sm leading-tight">TypeScript Study Guide</h1>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Ghi chú cá nhân • Interactive Lab</p>
+            </div>
+          </div>
+          <button id="themeToggleDesktop" title="Chuyển sáng / tối" class="hidden lg:flex p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition">
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mt-3">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="text-slate-500 dark:text-slate-400 font-medium">Tiến độ học tập</span>
+            <span id="progressText" class="font-semibold text-ts-500">0/10 chương</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-ts-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter Navigation List -->
+      <nav id="chapterNav" class="flex-1 overflow-y-auto p-3 space-y-1"></nav>
+
+      <!-- Sidebar Footer -->
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 text-center">
+        Ghi chú TypeScript Tương Tác • Chạy trực tiếp trên trình duyệt
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 py-8 pb-20">
+        <!-- Dynamic Chapter Container -->
+        <div id="chapterContent"></div>
+
+        <!-- Bottom Navigation -->
+        <div class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+          <button id="prevBtn" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2">
+            <span>←</span> Chương trước
+          </button>
+          <button id="nextBtn" class="px-5 py-2.5 rounded-xl bg-ts-500 hover:bg-ts-600 text-white text-sm font-semibold shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2">
+            Chương tiếp theo <span>→</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE MANAGEMENT (Tiến độ học tập & Chương hiện tại)
+    // =========================================================================
+    const STORAGE_KEY = 'ts_interactive_completed_v2';
+    let currentChapterIndex = 0;
+    let completedChapters = new Set();
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (Array.isArray(saved)) completedChapters = new Set(saved);
+    } catch (e) {
+      completedChapters = new Set();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedChapters]));
+      } catch (e) { /* Bỏ qua nếu trình duyệt chặn storage */ }
+      updateProgressUI();
+    }
+
+    // =========================================================================
+    // HELPER: Render Callout & Code Window
+    // =========================================================================
+    function callout(type, title, text) {
+      const styles = {
+        note: 'bg-blue-50 dark:bg-blue-950/40 border-blue-500 text-blue-900 dark:text-blue-200',
+        trap: 'bg-rose-50 dark:bg-rose-950/40 border-rose-500 text-rose-900 dark:text-rose-200',
+        expand: 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-900 dark:text-emerald-200',
+      };
+      const badges = {
+        note: 'bg-blue-500 text-white',
+        trap: 'bg-rose-500 text-white',
+        expand: 'bg-emerald-600 text-white',
+      };
+      return `
+        <div class="my-4 p-4 rounded-xl border-l-4 ${styles[type]}">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider ${badges[type]}">${title}</span>
+          </div>
+          <p class="text-sm leading-relaxed">${text}</p>
+        </div>
+      `;
+    }
+
+    function codeWindow(filename, htmlCode) {
+      return `
+        <div class="my-4 rounded-xl overflow-hidden border border-slate-700/80 bg-[#1e1e1e] shadow-lg">
+          <div class="flex items-center justify-between px-4 py-2 bg-[#252526] border-b border-slate-700/80">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+              <span class="ml-2 text-xs font-mono text-slate-300">${filename}</span>
+            </div>
+            <span class="text-[11px] font-mono text-slate-400">TypeScript</span>
+          </div>
+          <pre class="p-4 text-sm font-mono leading-relaxed overflow-x-auto text-slate-200"><code>${htmlCode}</code></pre>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // DỮ LIỆU 10 CHƯƠNG (Lý thuyết đầy đủ + Phòng Lab Tương tác)
+    // =========================================================================
+    const chapters = [
+      // -----------------------------------------------------------------------
+      // CHƯƠNG 01
+      // -----------------------------------------------------------------------
+      {
+        num: '01',
+        title: 'Giới thiệu TypeScript',
+        shortTitle: 'Giới thiệu TypeScript',
+        subtitle: 'Hiểu bản chất TS = JS + Type System, quy trình biên dịch tsc và 4 lợi ích cốt lõi.',
+        theory: `
+          <p class="leading-relaxed mb-4">
+            <strong>TypeScript (TS)</strong> không phải là một ngôn ngữ hoàn toàn mới mà được xây dựng dựa trên JavaScript (do Microsoft phát triển). Bạn có thể hình dung TS giống như JavaScript được gắn thêm một <strong>lớp kiểm tra kiểu dữ liệu (Type System)</strong> phía trên. Mọi đoạn code JavaScript hợp lệ đều là TypeScript hợp lệ.
+          </p>
+          <p class="leading-relaxed mb-4">
+            Trình duyệt web và Node.js <strong>không thể chạy trực tiếp file <code>.ts</code></strong>. Thay vào đó, công cụ <strong>TypeScript Compiler (<code>tsc</code>)</strong> sẽ làm hai việc: (1) kiểm tra toàn bộ kiểu dữ liệu xem có lỗi nào không, và (2) dịch (compile) sang JavaScript thuần (<code>.js</code>) để chạy.
+          </p>
+
+          <div class="overflow-x-auto my-5 rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">
+                <tr>
+                  <th class="px-4 py-3 font-semibold">Tiêu chí</th>
+                  <th class="px-4 py-3 font-semibold">JavaScript thuần</th>
+                  <th class="px-4 py-3 font-semibold text-ts-500">TypeScript</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr><td class="px-4 py-3 font-medium">Phát hiện lỗi</td><td class="px-4 py-3">Đợi đến lúc chạy (Runtime) mới crash</td><td class="px-4 py-3">Bắt lỗi ngay lúc gõ code (Compile-time)</td></tr>
+                <tr><td class="px-4 py-3 font-medium">Đọc hiểu code</td><td class="px-4 py-3">Phải đoán cấu trúc <code>obj</code>, <code>data</code></td><td class="px-4 py-3">Rê chuột thấy ngay kiểu input / output</td></tr>
+                <tr><td class="px-4 py-3 font-medium">Refactor dự án lớn</td><td class="px-4 py-3">Dễ bỏ sót chỗ dùng cũ, gây bug ngầm</td><td class="px-4 py-3">Đổi 1 chỗ, TS gạch đỏ mọi nơi cần sửa</td></tr>
+                <tr><td class="px-4 py-3 font-medium">Độ linh hoạt</td><td class="px-4 py-3">Tự do quá mức</td><td class="px-4 py-3">Vẫn nhẹ nhàng nhờ tự đoán kiểu (Inference)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          ${callout('note', 'LƯU Ý', 'Học JavaScript trước hoàn toàn không phí công — bạn chỉ cần học thêm lớp hệ thống kiểu (Type System) của TypeScript là đủ để đọc hiểu hầu hết codebase thực tế (React, Next.js, NestJS, Angular).')}
+        `,
+        labHtml: `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button id="ch1ModeValid" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-ts-500 text-white">Code hợp lệ</button>
+                <button id="ch1ModeError" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Thử đưa lỗi kiểu vào</button>
+              </div>
+              <button id="ch1RunPipeline" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">
+                ▶ Chạy Pipeline (tsc → node)
+              </button>
+            </div>
+
+            <!-- Pipeline visual steps -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-center">
+              <div id="ch1Step1" class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                <div class="text-xs font-mono text-ts-500 font-bold">1. SOURCE (.ts)</div>
+                <div class="text-xs text-slate-500 mt-1">Viết code có khai báo kiểu</div>
+              </div>
+              <div id="ch1Step2" class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                <div class="text-xs font-mono text-amber-500 font-bold">2. COMPILER (tsc)</div>
+                <div class="text-xs text-slate-500 mt-1">Kiểm tra kiểu & xóa type</div>
+              </div>
+              <div id="ch1Step3" class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                <div class="text-xs font-mono text-emerald-500 font-bold">3. RUNTIME (.js)</div>
+                <div class="text-xs text-slate-500 mt-1">Browser / Node thực thi</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <div class="text-xs font-mono uppercase tracking-wider text-slate-500 mb-1.5">main.ts (Đầu vào)</div>
+                <pre id="ch1Source" class="p-4 rounded-xl bg-[#1e1e1e] text-slate-200 font-mono text-xs leading-relaxed border border-slate-700 overflow-x-auto"></pre>
+              </div>
+              <div class="space-y-3">
+                <div>
+                  <div class="text-xs font-mono uppercase tracking-wider text-slate-500 mb-1.5">Compile-time (tsc)</div>
+                  <div id="ch1TscOut" class="p-3 rounded-xl bg-slate-900 text-slate-300 font-mono text-xs border border-slate-700 min-h-[68px]">Bấm "Chạy Pipeline" để kiểm tra...</div>
+                </div>
+                <div>
+                  <div class="text-xs font-mono uppercase tracking-wider text-slate-500 mb-1.5">Runtime (main.js → Node)</div>
+                  <div id="ch1RunOut" class="p-3 rounded-xl bg-slate-900 text-slate-300 font-mono text-xs border border-slate-700 min-h-[68px]">Chờ kết quả biên dịch...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        initLab: () => {
+          let hasError = false;
+          const btnValid = document.getElementById('ch1ModeValid');
+          const btnError = document.getElementById('ch1ModeError');
+          const srcEl = document.getElementById('ch1Source');
+          const tscEl = document.getElementById('ch1TscOut');
+          const runEl = document.getElementById('ch1RunOut');
+
+          const renderSrc = () => {
+            if (!hasError) {
+              srcEl.innerHTML = `<span class="tok-kw">function</span> <span class="tok-fn">sum</span>(<span class="tok-var">a</span>: <span class="tok-type">number</span>, <span class="tok-var">b</span>: <span class="tok-type">number</span>): <span class="tok-type">number</span> {\n  <span class="tok-kw">return</span> <span class="tok-var">a</span> + <span class="tok-var">b</span>;\n}\n<span class="tok-var">console</span>.<span class="tok-fn">log</span>(<span class="tok-fn">sum</span>(<span class="tok-num">10</span>, <span class="tok-num">20</span>));`;
+            } else {
+              srcEl.innerHTML = `<span class="tok-kw">function</span> <span class="tok-fn">sum</span>(<span class="tok-var">a</span>: <span class="tok-type">number</span>, <span class="tok-var">b</span>: <span class="tok-type">number</span>): <span class="tok-type">number</span> {\n  <span class="tok-kw">return</span> <span class="tok-var">a</span> + <span class="tok-var">b</span>;\n}\n<span class="tok-var">console</span>.<span class="tok-fn">log</span>(<span class="tok-fn">sum</span>(<span class="tok-num">10</span>, <span class="ts-error-underline"><span class="tok-str">"20"</span></span>));`;
+            }
+          };
+
+          btnValid.onclick = () => {
+            hasError = false;
+            btnValid.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-ts-500 text-white';
+            btnError.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+            renderSrc();
+          };
+          btnError.onclick = () => {
+            hasError = true;
+            btnError.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 text-white';
+            btnValid.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+            renderSrc();
+          };
+
+          document.getElementById('ch1RunPipeline').onclick = () => {
+            if (!hasError) {
+              tscEl.innerHTML = `<span class="text-emerald-400">✔ tsc: 0 errors.</span><br/><span class="text-slate-400">Đã xóa các annotation kiểu và sinh ra file main.js.</span>`;
+              runEl.innerHTML = `<span class="text-emerald-300">$ node main.js</span><br/>30`;
+            } else {
+              tscEl.innerHTML = `<span class="text-rose-400">✖ TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.</span>`;
+              runEl.innerHTML = `<span class="text-amber-400">⚠ Quá trình biên dịch bị chặn!</span><br/><span class="text-slate-400">Không chạy lên production nên tránh được lỗi nối chuỗi "1020".</span>`;
+            }
+          };
+          renderSrc();
+        },
+        takeaways: [
+          'TypeScript = JavaScript + lớp Type System phía trên.',
+          'Trình duyệt chỉ chạy JavaScript — <code>tsc</code> sẽ kiểm tra kiểu và dịch <code>.ts</code> thành <code>.js</code>.',
+          '4 lợi ích: Bắt lỗi sớm, dễ đọc, dễ refactor, và vẫn giữ sự linh hoạt của JS.'
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // CHƯƠNG 02
+      // -----------------------------------------------------------------------
+      {
+        num: '02',
+        title: 'Static Types & Type Inference',
+        shortTitle: 'Static Types & Inference',
+        subtitle: 'Phân biệt kiểu động (JS) với kiểu tĩnh (TS) và cách TS tự đoán kiểu thông minh.',
+        theory: `
+          <p class="leading-relaxed mb-4">
+            Sự khác biệt cốt lõi nhất giữa JS và TS nằm ở thời điểm kiểm tra kiểu: JavaScript dùng <strong>kiểu động (Dynamic Types)</strong> — một biến có thể đổi từ <code>string</code> sang <code>boolean</code> thoải mái lúc chạy. Ngược lại, TypeScript dùng <strong>kiểu tĩnh (Static Types)</strong> — một khi biến đã có kiểu, nó bị khóa cố định từ đầu đến cuối.
+          </p>
+          <p class="leading-relaxed mb-4">
+            <strong>Type Inference (Tự suy luận kiểu):</strong> Bạn không cần lúc nào cũng phải gõ <code>: string</code> hay <code>: number</code>. TS tự nhìn vào giá trị khởi tạo bên phải dấu <code>=</code> để suy ra kiểu giúp bạn.
+          </p>
+          ${callout('expand', 'MỞ RỘNG', 'Trong VS Code, hãy tập thói quen rê chuột (hover) lên bất kỳ biến hay hàm nào để xem kiểu mà TS tự suy luận. Hãy thử rê chuột vào các biến được gạch chân nét đứt ở khung Lab bên dưới!')}
+        `,
+        labHtml: `
+          <div class="space-y-5">
+            <!-- Hover Inspector -->
+            <div class="p-4 rounded-xl bg-[#1e1e1e] border border-slate-700 font-mono text-xs leading-loose text-slate-200">
+              <div class="text-slate-400 mb-2 font-sans text-xs">🔍 <strong>Hover Inspector:</strong> Rê chuột (hoặc chạm) vào các biến có gạch chân xanh để xem TS tự suy luận kiểu:</div>
+              <div><span class="tok-kw">let</span> <span class="hover-token tok-var" tabindex="0">userName<span class="hover-tip">let userName: <span class="text-emerald-400">string</span> (TS tự suy luận)</span></span> = <span class="tok-str">"typescript-dev"</span>;</div>
+              <div><span class="tok-kw">let</span> <span class="hover-token tok-var" tabindex="0">count<span class="hover-tip">let count: <span class="text-emerald-400">number</span> (TS tự suy luận)</span></span> = <span class="tok-num">42</span>;</div>
+              <div><span class="tok-kw">let</span> <span class="hover-token tok-var" tabindex="0">isActive<span class="hover-tip">let isActive: <span class="text-emerald-400">boolean</span> (TS tự suy luận)</span></span> = <span class="tok-kw">true</span>;</div>
+            </div>
+
+            <!-- JS vs TS Simulator -->
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-semibold">Thử gán lại <code>userName</code> =</span>
+                  <select id="ch2Val" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
+                    <option value="str">"nguyenvana" (string)</option>
+                    <option value="bool">true (boolean)</option>
+                    <option value="num">42 (number)</option>
+                  </select>
+                </div>
+                <button id="ch2Run" class="px-4 py-1.5 rounded-lg bg-ts-500 hover:bg-ts-600 text-white text-xs font-semibold">▶ Chạy so sánh JS vs TS</button>
+              </div>
+              <p class="text-xs text-slate-500">Đoạn code: <code>let userName = "typescript-dev"; userName = [giá trị mới]; userName.toUpperCase();</code></p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div id="ch2JsOut" class="p-3 rounded-lg bg-slate-900 text-slate-300 font-mono text-xs border border-slate-700">Chế độ JavaScript thuần...</div>
+                <div id="ch2TsOut" class="p-3 rounded-lg bg-slate-900 text-slate-300 font-mono text-xs border border-slate-700">Chế độ TypeScript (tsc)...</div>
+              </div>
+            </div>
+          </div>
+        `,
+        initLab: () => {
+          const run = () => {
+            const val = document.getElementById('ch2Val').value;
+            const jsOut = document.getElementById('ch2JsOut');
+            const tsOut = document.getElementById('ch2TsOut');
+            if (val === 'str') {
+              jsOut.innerHTML = `<span class="text-emerald-400">✔ JS Runtime:</span><br/>"NGUYENVANA"`;
+              tsOut.innerHTML = `<span class="text-emerald-400">✔ TS Compile: 0 errors</span><br/>Runtime: "NGUYENVANA"`;
+            } else {
+// ... existing code ... -->
+        labHtml: `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold">Chọn kiểu mảng:</span>
+                <select id="ch4ArrType" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono">
+                  <option value="string[]">string[]</option>
+                  <option value="number[]">number[]</option>
+                  <option value="number[][]">number[][] (Ma trận)</option>
+                </select>
+              </div>
+              <button id="ch4Reset" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-medium">Reset mảng</button>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#1e1e1e] text-slate-200 font-mono text-xs border border-slate-700">
+              <span class="tok-kw">let</span> <span class="tok-var">items</span>: <span id="ch4TypeLabel" class="tok-type">string[]</span> = <span id="ch4ArrDisplay" class="tok-str">["Miu", "Cún"]</span>;
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button data-push="str" data-val="Chíp" class="ch4PushBtn px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-ts-500 hover:text-white border border-slate-300 dark:border-slate-700 text-xs font-mono transition">.push("Chíp")</button>
+              <button data-push="num" data-val="42" class="ch4PushBtn px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-ts-500 hover:text-white border border-slate-300 dark:border-slate-700 text-xs font-mono transition">.push(42)</button>
+              <button data-push="bool" data-val="true" class="ch4PushBtn px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-ts-500 hover:text-white border border-slate-300 dark:border-slate-700 text-xs font-mono transition">.push(true)</button>
+              <button data-push="numArr" data-val="[3, 5]" class="ch4PushBtn px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-ts-500 hover:text-white border border-slate-300 dark:border-slate-700 text-xs font-mono transition">.push([3, 5])</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 font-mono text-xs">
+                <div class="text-slate-400 mb-1 uppercase text-[10px]">Compile-time (tsc)</div>
+                <div id="ch4Tsc" class="text-slate-300">Bấm một nút .push() ở trên để kiểm tra...</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 font-mono text-xs">
+                <div class="text-slate-400 mb-1 uppercase text-[10px]">Runtime (Mảng hiện tại)</div>
+                <div id="ch4Run" class="text-emerald-300">["Miu", "Cún"]</div>
+              </div>
+            </div>
+          </div>
+        `,
+        initLab: () => {
+          const initialData = {
+            'string[]': ['Miu', 'Cún'],
+            'number[]': [5, 4, 3],
+            'number[][]': [[1, 2], [0, 1]]
+          };
+          let currentType = 'string[]';
+          let arr = [...initialData[currentType]];
+
+          const typeSel = document.getElementById('ch4ArrType');
+          const typeLabel = document.getElementById('ch4TypeLabel');
+          const arrDisplay = document.getElementById('ch4ArrDisplay');
+          const tscEl = document.getElementById('ch4Tsc');
+          const runEl = document.getElementById('ch4Run');
+
+          const sync = () => {
+            const str = JSON.stringify(arr);
+            typeLabel.textContent = currentType;
+            arrDisplay.textContent = str;
+            runEl.textContent = str;
+          };
+
+          typeSel.onchange = () => {
+            currentType = typeSel.value;
+            arr = JSON.parse(JSON.stringify(initialData[currentType]));
+            tscEl.innerHTML = `<span class="text-slate-400">Đã đổi sang kiểu mảng ${currentType}.</span>`;
+            sync();
+          };
+
+          document.querySelectorAll('.ch4PushBtn').forEach(btn => {
+            btn.onclick = () => {
+              const pushType = btn.dataset.push;
+              const rawVal = btn.dataset.val;
+              const expectedMap = { 'string[]': 'str', 'number[]': 'num', 'number[][]': 'numArr' };
+              const typeNames = { str: 'string', num: 'number', bool: 'boolean', numArr: 'number[]' };
+              const expectedElem = currentType.slice(0, -2);
+
+              if (pushType === expectedMap[currentType]) {
+                const parsed = pushType === 'str' ? rawVal : pushType === 'num' ? Number(rawVal) : [3, 5];
+                arr.push(parsed);
+                tscEl.innerHTML = `<span class="text-emerald-400">✔ Hợp lệ! Giá trị thuộc kiểu ${expectedElem}.</span>`;
+                sync();
+              } else {
+                tscEl.innerHTML = `<span class="text-rose-400">✖ TS2345: Argument of type '${typeNames[pushType]}' is not assignable to parameter of type '${expectedElem}'.</span>`;
+              }
+            };
+          });
+
+          document.getElementById('ch4Reset').onclick = () => {
+            arr = JSON.parse(JSON.stringify(initialData[currentType]));
+            tscEl.innerHTML = `<span class="text-slate-400">Đã reset mảng về trạng thái ban đầu.</span>`;
+            sync();
+          };
+          sync();
+        },
+// ... existing code ... -->
+              <div class="font-bold text-xs text-ts-500">1. Type Narrowing: getTicketInfo(id: string | number)</div>
+              <div class="flex gap-2">
+                <button id="ch8Str" class="px-3 py-1.5 rounded-lg bg-ts-500 text-white text-xs font-mono">Truyền "vn-102"</button>
+                <button id="ch8Num" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-mono">Truyền 99.5</button>
+              </div>
+              <pre id="ch8NarrowCode" class="p-3 rounded-lg bg-[#1e1e1e] text-slate-200 font-mono text-xs leading-relaxed overflow-x-auto"></pre>
+              <div id="ch8NarrowOut" class="text-xs font-mono text-emerald-500 font-semibold"></div>
+            </div>
+
+            <!-- Literal Type -->
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 space-y-3">
+              <div class="font-bold text-xs text-ts-500">2. Literal Type: theme: "dark" | "light"</div>
+              <div class="flex flex-wrap gap-2">
+                <button data-theme="dark" class="ch8ThemeBtn px-2.5 py-1 rounded bg-slate-800 text-white text-xs font-mono">"dark"</button>
+                <button data-theme="light" class="ch8ThemeBtn px-2.5 py-1 rounded bg-slate-200 text-slate-900 text-xs font-mono">"light"</button>
+                <button data-theme="blue" class="ch8ThemeBtn px-2.5 py-1 rounded bg-rose-500/20 text-rose-500 text-xs font-mono">"blue" (sai)</button>
+                <button data-theme="darkk" class="ch8ThemeBtn px-2.5 py-1 rounded bg-rose-500/20 text-rose-500 text-xs font-mono">"darkk" (typo)</button>
+              </div>
+              <div id="ch8LiteralOut" class="p-3 rounded-lg bg-slate-900 font-mono text-xs min-h-[76px]"></div>
+            </div>
+          </div>
+        `,
+        initLab: () => {
+          const runNarrow = (isStr) => {
+            const code = document.getElementById('ch8NarrowCode');
+            const out = document.getElementById('ch8NarrowOut');
+            const ifClass = isStr ? 'branch-active' : '';
+            const elseClass = !isStr ? 'branch-active' : '';
+            code.innerHTML = `<span class="tok-kw">if</span> (<span class="tok-kw">typeof</span> id === <span class="tok-str">"string"</span>) {\n<span class="${ifClass}">  <span class="tok-kw">return</span> id.<span class="tok-fn">toUpperCase</span>(); <span class="tok-cmt">// id: string</span></span>\n} <span class="tok-kw">else</span> {\n<span class="${elseClass}">  <span class="tok-kw">return</span> id.<span class="tok-fn">toFixed</span>(<span class="tok-num">0</span>); <span class="tok-cmt">// id: number</span></span>\n}`;
+            out.textContent = isStr ? 'Output: "VN-102" (Nhánh string)' : 'Output: "100" (Nhánh number)';
+          };
+// ... existing code ... -->
